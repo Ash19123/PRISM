@@ -6,12 +6,12 @@
 html, body, #root { height: 100%; }
 body {
   @apply bg-ink-950 text-slate-200 font-sans antialiased;
-  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(99,102,241,.14), transparent 60%),
-                    radial-gradient(900px 500px at -10% 110%, rgba(139,92,246,.10), transparent 60%);
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(45,168,245,.10), transparent 60%),
+                    radial-gradient(900px 500px at -10% 110%, rgba(14,165,233,.06), transparent 60%);
   background-attachment: fixed;
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #1f2b5e; border-radius: 8px; border: 2px solid #050816; }
+::-webkit-scrollbar-thumb { background: #234066; border-radius: 8px; border: 2px solid #07101f; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 @layer components {
@@ -24,8 +24,8 @@ body {
   .chip { @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium; }
   .mono { @apply font-mono text-[12.5px]; }
   .tab { @apply rounded-md px-3 py-1.5 text-[13px] font-medium text-mute transition hover:text-slate-100; }
-  .tab-active { @apply bg-ink-700 text-white shadow-[inset_0_0_0_1px_rgba(99,102,241,.5)]; }
+  .tab-active { @apply bg-ink-700 text-white shadow-[inset_0_0_0_1px_rgba(45,168,245,.5)]; }
 }
 .react-flow__attribution { display: none; }
-.react-flow__controls button { background:#0f1733; border-color:#1d2850; fill:#cbd5e1; }
-.react-flow__edge-path { stroke: #2b3a78; }
+.react-flow__controls button { background:#12233f; border-color:#1b2f52; fill:#cbd5e1; }
+.react-flow__edge-path { stroke: #2f5080; }

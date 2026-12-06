@@ -52,7 +52,7 @@ export default function PipelineObservatory() {
     const es: Edge[] = stages.slice(1).map((s, i) => ({
       id: `e${i + 1}`, source: String(i + 1), target: String(s.num), animated: s.status === "running",
       sourceHandle: undefined, markerEnd: { type: MarkerType.ArrowClosed, color: "#4f46e5" },
-      style: { stroke: stages[i].status === "succeeded" ? "#34d399" : "#2b3a78", strokeWidth: 1.6 },
+      style: { stroke: stages[i].status === "succeeded" ? "#34d399" : "#2f5080", strokeWidth: 1.6 },
     }));
     return { nodes: ns, edges: es };
   }, [stages, sel]);
@@ -73,7 +73,7 @@ export default function PipelineObservatory() {
           <Card className="overflow-hidden"><div className="h-[330px]">
             <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.12 }} proOptions={{ hideAttribution: true }}
               onNodeClick={(_, n) => setSel(Number(n.id))} nodesConnectable={false} minZoom={0.4}>
-              <Background color="#1d2850" gap={22} /><Controls showInteractive={false} />
+              <Background color="#1b2f52" gap={22} /><Controls showInteractive={false} />
             </ReactFlow>
           </div></Card>
           <div className="grid gap-4 lg:grid-cols-5">

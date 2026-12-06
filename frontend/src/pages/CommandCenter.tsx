@@ -7,6 +7,7 @@ import { useApi } from "../hooks/useApi";
 import { useRunId } from "../hooks/useRunId";
 import { api } from "../services/api";
 import type { J } from "../types";
+import { Gauge, IndexCard, Panel, Radar7, TaskBars, dashboardMetrics } from "../components/dash";
 
 export default function CommandCenter({ health }: { health: J }) {
   const nav = useNavigate();
@@ -15,6 +16,7 @@ export default function CommandCenter({ health }: { health: J }) {
   const summary = useApi(() => api.summary(runId), [runId], 4000);
   const runs = useApi(() => api.runs(), [], 4000);
   const tasks = useApi(() => api.tasks(runId).catch(() => null), [runId], 6000);
+  const certs = useApi(() => api.certificates(runId).catch(() => null), [runId], 6000);
   const [starting, setStarting] = useState(false);
   const [startErr, setStartErr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -35,12 +37,14 @@ export default function CommandCenter({ health }: { health: J }) {
   const rej: Record<string, number> = {};
   cands.filter((c) => c.status === "rejected").forEach((c) => { const k = `Stage ${c.rejected_at_stage}`; rej[k] = (rej[k] ?? 0) + 1; });
   const funnel = [
-    { name: "Proposed", n: cands.length, c: "#6366f1" },
+    { name: "Proposed", n: cands.length, c: "#2da8f5" },
     ...Object.entries(rej).sort().map(([k, n]) => ({ name: `Rejected · ${k}`, n, c: "#fb7185" })),
     { name: "Accepted", n: cands.filter((c) => c.status === "accepted").length, c: "#34d399" },
-    { name: "Certified", n: s?.certified ?? 0, c: "#a78bfa" },
+    { name: "Certified", n: s?.certified ?? 0, c: "#38bdf8" },
   ];
   const nCert = s?.certified ?? 0;
+  const cl: J[] = certs.data?.certificates ?? [];
+  const m = dashboardMetrics(cl, cands.length, cands.filter((c) => c.status === "accepted").length);
 
   return (
     <div className="space-y-6">
@@ -91,6 +95,34 @@ export default function CommandCenter({ health }: { health: J }) {
         </div>
       )}
 
+      {cl.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-5">
+          <div className="space-y-4 lg:col-span-3">
+            <div className="grid gap-4 md:grid-cols-2">
+              <Panel title="PRISM Proof Score" hint="Certified share of the 5 required tasks × mean mutation score. Computed from the sealed certificates.">
+                <div className="py-3"><Gauge value={m.score} label="Proof Score:" /></div>
+                <p className="mt-1 text-center text-[11px] text-mute">{m.certified} certified · mean mutation {Math.round(m.avg(m.mut))}%</p>
+              </Panel>
+              <div className="grid grid-cols-1 gap-3">
+                <IndexCard label="Mutation Index" value={m.avg(m.mut)} series={m.mut} tone={m.avg(m.mut) >= 80 ? "ok" : "warn"} />
+                <IndexCard label="Regression Index" value={m.avg(m.reg)} series={m.reg} tone="blue" />
+                <IndexCard label="Harbor Index" value={m.avg(m.harbor)} series={m.harbor} tone="ok" />
+              </div>
+            </div>
+            <Panel title="Mutation score by task" hint="Killed mutants ÷ valid mutants, from Docker runs. Threshold 80%.">
+              <TaskBars rows={cl.map((c) => ({ name: c.task_name.replace("prism/click-", ""), v: Math.round((c.mutation?.score ?? 0) * 100) }))} />
+            </Panel>
+          </div>
+          <Panel className="lg:col-span-2" title="Proof Health" hint="Share of tasks passing each of the 7 certificate checks.">
+            <Radar7 data={m.radar} />
+            <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+              {m.radar.map((r) => <div key={r.axis} className="flex justify-between border-b border-line/50 py-1"><span className="text-mute">{r.axis}</span><span className="text-slate-200">{r.v}%</span></div>)}
+              <div className="flex justify-between py-1"><span className="text-mute">Candidate yield</span><span className="text-slate-200">{Math.round(m.yieldPct)}%</span></div>
+            </div>
+          </Panel>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
         <Stat label="Pipeline" value={<span className="text-xl">{active ? "RUNNING" : (s?.run?.status ?? "IDLE").toUpperCase()}</span>} sub={s?.run ? `${s.run.id}` : "no runs yet"} tone={active ? "indigo" : s?.run?.status === "completed" ? "ok" : "warn"} />
         <Stat label="Repository analysis" value={<span className="text-xl">{stages.find((x) => x.num === 4)?.status === "succeeded" ? "DONE" : stages.find((x) => x.num === 4)?.status?.toUpperCase() ?? "—"}</span>} sub={s?.baseline_suite ? `baseline: ${s.baseline_suite.passed} tests pass` : "stage 4"} tone="indigo" />
@@ -104,17 +136,17 @@ export default function CommandCenter({ health }: { health: J }) {
         <Section title="Stage durations" hint="Wall-clock seconds recorded by the pipeline for the selected run.">
           {durData.length ? (
             <div className="h-64"><ResponsiveContainer><BarChart data={durData}>
-              <CartesianGrid stroke="#1d2850" vertical={false} /><XAxis dataKey="name" stroke="#8a94bd" tickLine={false} fontSize={11} /><YAxis stroke="#8a94bd" tickLine={false} fontSize={11} />
-              <Tooltip contentStyle={{ background: "#0b1228", border: "1px solid #1d2850", borderRadius: 8, fontSize: 12 }} formatter={(v: any, _n: any, p: any) => [`${v}s`, p.payload.label]} />
-              <Bar dataKey="dur" radius={[4, 4, 0, 0]}>{durData.map((d, i) => <Cell key={i} fill={d.status === "failed" ? "#fb7185" : "#6366f1"} />)}</Bar>
+              <CartesianGrid stroke="#1b2f52" vertical={false} /><XAxis dataKey="name" stroke="#8fa3c4" tickLine={false} fontSize={11} /><YAxis stroke="#8fa3c4" tickLine={false} fontSize={11} />
+              <Tooltip contentStyle={{ background: "#0e1c36", border: "1px solid #1b2f52", borderRadius: 8, fontSize: 12 }} formatter={(v: any, _n: any, p: any) => [`${v}s`, p.payload.label]} />
+              <Bar dataKey="dur" radius={[4, 4, 0, 0]}>{durData.map((d, i) => <Cell key={i} fill={d.status === "failed" ? "#fb7185" : "#2da8f5"} />)}</Bar>
             </BarChart></ResponsiveContainer></div>
           ) : <p className="py-10 text-center text-sm text-mute">No stage timings yet.</p>}
         </Section>
         <Section title="Candidate funnel" hint="How many proposals each gate removed (counts from persisted candidate records).">
           {cands.length ? (
             <div className="h-64"><ResponsiveContainer><BarChart data={funnel} layout="vertical" margin={{ left: 40 }}>
-              <CartesianGrid stroke="#1d2850" horizontal={false} /><XAxis type="number" stroke="#8a94bd" fontSize={11} allowDecimals={false} /><YAxis type="category" dataKey="name" stroke="#8a94bd" fontSize={11} width={130} />
-              <Tooltip contentStyle={{ background: "#0b1228", border: "1px solid #1d2850", borderRadius: 8, fontSize: 12 }} />
+              <CartesianGrid stroke="#1b2f52" horizontal={false} /><XAxis type="number" stroke="#8fa3c4" fontSize={11} allowDecimals={false} /><YAxis type="category" dataKey="name" stroke="#8fa3c4" fontSize={11} width={130} />
+              <Tooltip contentStyle={{ background: "#0e1c36", border: "1px solid #1b2f52", borderRadius: 8, fontSize: 12 }} />
               <Bar dataKey="n" radius={[0, 4, 4, 0]}>{funnel.map((f, i) => <Cell key={i} fill={f.c} />)}</Bar>
             </BarChart></ResponsiveContainer></div>
           ) : <p className="py-10 text-center text-sm text-mute">No candidates yet — start a generation run.</p>}

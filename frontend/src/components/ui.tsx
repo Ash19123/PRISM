@@ -7,12 +7,12 @@ export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-label="PRISM">
       <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#818cf8" /><stop offset="1" stopColor="#7c3aed" /></linearGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4db7f8" /><stop offset="1" stopColor="#0284c7" /></linearGradient>
       </defs>
-      <path d="M16 4 28 25H4z" fill="rgba(99,102,241,.12)" stroke="url(#lg)" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M16 4 28 25H4z" fill="rgba(45,168,245,.12)" stroke="url(#lg)" strokeWidth="2.2" strokeLinejoin="round" />
       <path d="M16 4v21M9.6 14.6h12.8" stroke="url(#lg)" strokeWidth="1.5" />
-      <path d="M2 17l9-3" stroke="#a5b4fc" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M22.4 14.6 30 11M22.4 14.6 30 16.5M22.4 14.6 30 22" stroke="#7c3aed" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+      <path d="M2 17l9-3" stroke="#9bd8fb" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M22.4 14.6 30 11M22.4 14.6 30 16.5M22.4 14.6 30 22" stroke="#0284c7" strokeWidth="1" strokeLinecap="round" opacity=".7" />
     </svg>
   );
 }
