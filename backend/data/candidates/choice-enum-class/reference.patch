@@ -1,0 +1,15 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..4f7844c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -353,6 +353,10 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
+ 
++    .. versionchanged:: 8.6
++        An :class:`enum.Enum` class may be passed directly; its member names
++        are the accepted values and the matching member is returned.
++
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+         the choice values (``Choice[HashType]`` for an enum, ``Choice[str]``

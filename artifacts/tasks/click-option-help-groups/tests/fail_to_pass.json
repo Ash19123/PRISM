@@ -1,0 +1,10 @@
+[
+  "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section",
+  "tests/test_prism_option_help_groups.py::test_ac2_ungrouped_options_stay_in_options_with_help",
+  "tests/test_prism_option_help_groups.py::test_ac3_section_order_follows_declaration_order",
+  "tests/test_prism_option_help_groups.py::test_ac4_hidden_options_are_omitted_and_empty_sections_dropped",
+  "tests/test_prism_option_help_groups.py::test_ac5_only_help_group_options_no_empty_options_section",
+  "tests/test_prism_option_help_groups.py::test_ac6_help_group_validation_and_attribute",
+  "tests/test_prism_option_help_groups.py::test_group_titles_are_case_sensitive_distinct_sections",
+  "tests/test_prism_option_help_groups.py::test_grouping_does_not_change_parsing"
+]

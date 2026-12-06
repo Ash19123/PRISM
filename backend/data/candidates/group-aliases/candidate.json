@@ -1,0 +1,118 @@
+{
+  "slug": "group-aliases",
+  "title": "Command aliases for click.Group",
+  "change_type": "feature",
+  "priority": 10,
+  "category": "command-routing",
+  "user_problem": "CLI authors want short or legacy names (for example `d` or `dep` for `deploy`) without registering duplicate commands that clutter `--help`. Today the only route is a custom Group subclass (documented as a recipe).",
+  "capability": "Let a subcommand be registered with one or more aliases that resolve to the same command, are shown next to the command in help, and never appear as separate commands.",
+  "specification": "Add alias support to `click.Group`.\n\n**API**\n- `Group.add_command(cmd, name=None, *, aliases=None)` gains a keyword-only `aliases` argument (any iterable of strings).\n- `@group.command(..., aliases=[...])` and `@group.group(..., aliases=[...])` accept the same `aliases` keyword and register the new command/group with those aliases.\n- `Group.aliases` is a plain `dict[str, str]` mapping each alias to the exported name of the command it refers to (empty by default).\n\n**Behaviour**\n- Invoking the group with an alias runs the same command as its canonical name.\n- `Group.get_command(ctx, alias)` returns the registered command. `Group.list_commands(ctx)` and `Group.commands` contain canonical names only.\n- In the group's help, the `Commands` section shows a command that has aliases as `name (alias1, alias2)`, in registration order of the aliases, with the usual short help. Aliases never get their own row. Commands without aliases render exactly as before. Hidden commands stay hidden together with their aliases.\n- When a command is reached through an alias, the context reports the canonical name: `ctx.info_name`, the parent's `ctx.invoked_subcommand` and `ctx.command_path` all use the canonical name.\n- Registration is validated before anything is changed. Raise `ValueError` if an alias is empty, equals the command's own name, is repeated within the list, or is already used as the name or alias of another command in the group. A rejected registration must leave the group exactly as it was.\n- Unknown commands keep producing the existing `No such command` error.\n",
+  "expected_behaviour": [
+    "`tool d staging` behaves like `tool deploy staging`.",
+    "`tool --help` lists `deploy (d, dep)` once.",
+    "Registering a clashing alias raises ValueError and leaves the group unchanged."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "Invoking a subcommand via any alias runs the same command as its canonical name."
+    },
+    {
+      "id": "AC-2",
+      "text": "Group.get_command resolves aliases to the registered command object."
+    },
+    {
+      "id": "AC-3",
+      "text": "Group.list_commands and Group.commands exclude aliases."
+    },
+    {
+      "id": "AC-4",
+      "text": "Help output shows `name (alias, ...)` next to the command and never lists an alias as its own command."
+    },
+    {
+      "id": "AC-5",
+      "text": "ctx.info_name, ctx.parent.invoked_subcommand and ctx.command_path use the canonical name when an alias was typed."
+    },
+    {
+      "id": "AC-6",
+      "text": "Empty, self-named, duplicate or conflicting aliases raise ValueError and leave the group untouched."
+    },
+    {
+      "id": "AC-7",
+      "text": "Nested groups (`@group.group(aliases=...)`) and `add_command(..., aliases=...)` support aliases; hidden commands hide their aliases."
+    }
+  ],
+  "edge_cases": [
+    "alias equal to another command's name",
+    "same alias twice in one list",
+    "alias on a nested group",
+    "hidden command with aliases",
+    "unknown command error unchanged"
+  ],
+  "affected_files": [
+    "src/click/core.py"
+  ],
+  "affected_symbols": [
+    "click.core.Group",
+    "click.core.Group.add_command",
+    "click.core.Group.command",
+    "click.core.Group.group",
+    "click.core.Group.get_command",
+    "click.core.Group.resolve_command",
+    "click.core.Group.format_commands"
+  ],
+  "proposed_api": [
+    {
+      "kind": "parameter",
+      "owner": "click.core.Group.add_command",
+      "name": "aliases"
+    },
+    {
+      "kind": "attribute",
+      "owner": "click.core.Group",
+      "name": "aliases"
+    }
+  ],
+  "concept_terms": [
+    "alias",
+    "subcommand"
+  ],
+  "keywords": [
+    "alias",
+    "aliases",
+    "subcommand",
+    "group",
+    "command name"
+  ],
+  "api_surface": [
+    "Group.add_command(aliases=)",
+    "Group.command(aliases=)",
+    "Group.group(aliases=)",
+    "Group.aliases"
+  ],
+  "interactions": [
+    "Context.invoked_subcommand",
+    "Context.command_path",
+    "Group help rendering",
+    "hidden commands"
+  ],
+  "test_scenarios": [
+    "happy-path invocation",
+    "introspection (get_command/list_commands)",
+    "help rendering",
+    "context naming",
+    "validation errors",
+    "nested groups",
+    "hidden commands"
+  ],
+  "existing_behaviour": "Group.add_command(cmd, name=None) registers exactly one name per command. Documentation (advanced.md) shows aliases only as a user-written Group subclass recipe; no built-in API exists.",
+  "difficulty": {
+    "estimated": "medium"
+  },
+  "authored_by": {
+    "kind": "coding-agent",
+    "tool": "Claude Code",
+    "model": "claude-sonnet-5-5",
+    "note": "Candidate bundle authored by a coding agent during development; not generated by a runtime LLM call."
+  }
+}

@@ -1,0 +1,15 @@
+.venv/
+scratch/
+/data/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.env
+*.db
+*.db-journal
+.pytest_cache/
+backend/.pytest_cache/
+artifacts/harbor-jobs/
+*.db-wal
+*.db-shm

@@ -1,0 +1,641 @@
+{
+  "schema_version": "prism.proof-certificate/v1",
+  "task_id": "PRISM-003",
+  "task_name": "prism/click-option-conflicts-with",
+  "repository": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "license": "BSD-3-Clause",
+  "generated_at": "2026-12-06T14:35:06+00:00",
+  "harbor_version": "0.25.0",
+  "provenance": {
+    "status": "passed",
+    "files": [
+      {
+        "path": "src/click/core.py",
+        "exists_at_baseline": true
+      }
+    ],
+    "symbols": [
+      {
+        "id": "click.core.Option",
+        "path": "src/click/core.py",
+        "line": 2891,
+        "kind": "class",
+        "found": true
+      },
+      {
+        "id": "click.core.Option.__init__",
+        "path": "src/click/core.py",
+        "line": 2983,
+        "kind": "method",
+        "found": true
+      },
+      {
+        "id": "click.core.Command.parse_args",
+        "path": "src/click/core.py",
+        "line": 1367,
+        "kind": "method",
+        "found": true
+      },
+      {
+        "id": "click.core.ParameterSource",
+        "path": "src/click/core.py",
+        "line": 174,
+        "kind": "class",
+        "found": true
+      }
+    ],
+    "git": {
+      "head": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "expected": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "head_matches_pin": true,
+      "worktree_clean": true,
+      "dirty": []
+    },
+    "patch": {
+      "files": [
+        "src/click/core.py"
+      ],
+      "additions": 45,
+      "deletions": 0,
+      "problems": []
+    }
+  },
+  "novelty": {
+    "status": "passed",
+    "evidence": [
+      "static overlap analysis: 0 existing public API units state the capability, 0 API collisions",
+      "docs paragraphs mentioning the concept (informational): 1",
+      "nearest existing APIs: click.exceptions.UsageError.__init__ (0.249), click.core.Command.get_usage (0.17), click.core.Parameter.get_usage_pieces (0.155)",
+      "behavioural check: 9/9 feature tests FAIL on the untouched baseline"
+    ],
+    "details": {
+      "candidate_description": "Let an option declare other parameters it cannot be combined with and reject explicit combinations with a standard usage error.",
+      "existing_apis": [
+        {
+          "symbol": "click.exceptions.UsageError.__init__",
+          "path": "src/click/exceptions.py",
+          "line": 82,
+          "score": 0.249,
+          "summary": ""
+        },
+        {
+          "symbol": "click.core.Command.get_usage",
+          "path": "src/click/core.py",
+          "line": 1094,
+          "score": 0.17,
+          "summary": "Formats the usage line into a string and returns it."
+        },
+        {
+          "symbol": "click.core.Parameter.get_usage_pieces",
+          "path": "src/click/core.py",
+          "line": 2854,
+          "score": 0.155,
+          "summary": ""
+        },
+        {
+          "symbol": "click.exceptions.UsageError",
+          "path": "src/click/exceptions.py",
+          "line": 68,
+          "score": 0.151,
+          "summary": "An internal exception that signals a usage error. This typically aborts any further handling."
+        },
+        {
+          "symbol": "click.testing.Result.stderr",
+          "path": "src/click/testing.py",
+          "line": 302,
+          "score": 0.146,
+          "summary": "The standard error as unicode string."
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "baseline": {
+    "status": "passed",
+    "reward": 0.0,
+    "expected_reward": 0.0,
+    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-option-conflicts-with -a nop -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\nop --no-delete -y",
+    "detail": {
+      "duration_s": 35.7,
+      "trial": {
+        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\nop\\2026-12-06__19-59-39\\click-option-conflicts-with__Um45jSz\\result.json",
+        "trial_name": "click-option-conflicts-with__Um45jSz",
+        "exception": null,
+        "rewards": {
+          "reward": 0.0
+        }
+      },
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 9,
+          "passed": 0,
+          "failing": [
+            "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted",
+            "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error",
+            "tests/test_prism_option_conflicts_with.py::test_ac3_conflict_is_symmetric_and_order_independent",
+            "tests/test_prism_option_conflicts_with.py::test_ac4_defaults_do_not_count_as_provided",
+            "tests/test_prism_option_conflicts_with.py::test_ac5_environment_variables_count_as_provided",
+            "tests/test_prism_option_conflicts_with.py::test_ac6_multiple_conflicts_and_sequence_form",
+            "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error",
+            "tests/test_prism_option_conflicts_with.py::test_attribute_defaults",
+            "tests/test_prism_option_conflicts_with.py::test_conflicts_work_within_subcommands"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\nop",
+      "evidence_dir": "artifacts/evidence/option-conflicts-with/nop"
+    }
+  },
+  "oracle": {
+    "status": "passed",
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-option-conflicts-with -a oracle -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\oracle --no-delete -y",
+    "detail": {
+      "duration_s": 34.9,
+      "trial": {
+        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\oracle\\2026-12-06__20-02-05\\click-option-conflicts-with__X8kELff\\result.json",
+        "trial_name": "click-option-conflicts-with__X8kELff",
+        "exception": null,
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 9,
+          "passed": 9,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-conflicts-with\\oracle",
+      "evidence_dir": "artifacts/evidence/option-conflicts-with/oracle"
+    }
+  },
+  "regression": {
+    "status": "passed",
+    "baseline_passing": 2434,
+    "oracle_passing": 2434,
+    "regressions": []
+  },
+  "mutation": {
+    "status": "passed",
+    "killed": 25,
+    "total": 25,
+    "score": 1.0,
+    "threshold": 0.8,
+    "surviving": [],
+    "mutants": [
+      {
+        "id": "M01",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `not ctx.resilient_parsing` -> `not (not ctx.resilient_parsing)` (condition)",
+        "file": "src/click/core.py",
+        "line": 1396,
+        "code": "if not ctx.resilient_parsing:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error"
+        ],
+        "summary": "1 failed, 1 passed in 0.03s"
+      },
+      {
+        "id": "M02",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `not ctx.resilient_parsing` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 1396,
+        "code": "if not ctx.resilient_parsing:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error"
+        ],
+        "summary": "1 failed, 1 passed in 0.03s"
+      },
+      {
+        "id": "M03",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self._check_option_conflicts(ctx)` -> `pass` (call)",
+        "file": "src/click/core.py",
+        "line": 1397,
+        "code": "self._check_option_conflicts(ctx)",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error"
+        ],
+        "summary": "1 failed, 1 passed in 0.03s"
+      },
+      {
+        "id": "M04",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is not` -> `is` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1406,
+        "code": "by_name = {p.name: p for p in params if p.name is not None}",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M05",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `other is None` -> `not (other is None)` (condition)",
+        "file": "src/click/core.py",
+        "line": 1412,
+        "code": "if other is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M06",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `other is None` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 1412,
+        "code": "if other is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error"
+        ],
+        "summary": "1 failed, 6 passed in 0.04s"
+      },
+      {
+        "id": "M07",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1412,
+        "code": "if other is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M08",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise TypeError(\n                        f\"Option {param.nam` -> `pass` (validation)",
+        "file": "src/click/core.py",
+        "line": 1413,
+        "code": "raise TypeError(",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error"
+        ],
+        "summary": "1 failed, 6 passed in 0.03s"
+      },
+      {
+        "id": "M09",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `ctx.get_parameter_source(param.name) in provided\n           ` -> `not (ctx.get_parameter_source(param.name) in provided\n      ` (condition)",
+        "file": "src/click/core.py",
+        "line": 1417,
+        "code": "if (",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M10",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `ctx.get_parameter_source(param.name) in provided\n           ` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 1417,
+        "code": "if (",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error"
+        ],
+        "summary": "1 failed, 1 passed in 0.03s"
+      },
+      {
+        "id": "M11",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1418,
+        "code": "ctx.get_parameter_source(param.name) in provided",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M12",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/core.py",
+        "line": 1418,
+        "code": "ctx.get_parameter_source(param.name) in provided",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M13",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1419,
+        "code": "and ctx.get_parameter_source(other_name) in provided",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M14",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise UsageError(\n                        _(\"Option {a} cann` -> `pass` (validation)",
+        "file": "src/click/core.py",
+        "line": 1421,
+        "code": "raise UsageError(",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac2_both_options_raise_usage_error"
+        ],
+        "summary": "1 failed, 1 passed in 0.03s"
+      },
+      {
+        "id": "M15",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `conflicts_with is None` -> `not (conflicts_with is None)` (condition)",
+        "file": "src/click/core.py",
+        "line": 3068,
+        "code": "if conflicts_with is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M16",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `conflicts_with is None` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 3068,
+        "code": "if conflicts_with is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M17",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/core.py",
+        "line": 3068,
+        "code": "if conflicts_with is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M18",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `isinstance(conflicts_with, str)` -> `not (isinstance(conflicts_with, str))` (condition)",
+        "file": "src/click/core.py",
+        "line": 3070,
+        "code": "elif isinstance(conflicts_with, str):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M19",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `isinstance(conflicts_with, str)` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 3070,
+        "code": "elif isinstance(conflicts_with, str):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M20",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `self.name is not None and self.name in self.conflicts_with` -> `not (self.name is not None and self.name in self.conflicts_w` (condition)",
+        "file": "src/click/core.py",
+        "line": 3073,
+        "code": "if self.name is not None and self.name in self.conflicts_with:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.06s"
+      },
+      {
+        "id": "M21",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `self.name is not None and self.name in self.conflicts_with` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 3073,
+        "code": "if self.name is not None and self.name in self.conflicts_with:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error"
+        ],
+        "summary": "1 failed, 6 passed in 0.03s"
+      },
+      {
+        "id": "M22",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is not` -> `is` (comparison)",
+        "file": "src/click/core.py",
+        "line": 3073,
+        "code": "if self.name is not None and self.name in self.conflicts_with:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error"
+        ],
+        "summary": "1 failed, 6 passed in 0.03s"
+      },
+      {
+        "id": "M23",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/core.py",
+        "line": 3073,
+        "code": "if self.name is not None and self.name in self.conflicts_with:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M24",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
+        "file": "src/click/core.py",
+        "line": 3073,
+        "code": "if self.name is not None and self.name in self.conflicts_with:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac1_either_option_alone_is_accepted"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M25",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise TypeError(f\"Option {self.name!r} cannot conflict with ` -> `pass` (validation)",
+        "file": "src/click/core.py",
+        "line": 3074,
+        "code": "raise TypeError(f\"Option {self.name!r} cannot conflict with itself.\")",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_option_conflicts_with.py::test_ac7_misconfiguration_is_a_programming_error"
+        ],
+        "summary": "1 failed, 6 passed in 0.03s"
+      }
+    ]
+  },
+  "diversity": {
+    "status": "passed",
+    "evidence": [
+      "vs group-aliases: distinct (symbols 0.00, api 0.00, text 0.21, same category: False)",
+      "vs option-help-groups: similar (symbols 0.40, api 0.11, text 0.19, same category: False)"
+    ],
+    "comparisons": [
+      {
+        "a": "group-aliases",
+        "b": "option-conflicts-with",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.036,
+        "interaction_jaccard": 0.143,
+        "file_jaccard": 1.0,
+        "text_similarity": 0.212
+      },
+      {
+        "a": "option-help-groups",
+        "b": "option-conflicts-with",
+        "verdict": "similar",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.4,
+        "api_jaccard": 0.111,
+        "scenario_jaccard": 0.05,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 1.0,
+        "text_similarity": 0.189
+      }
+    ]
+  },
+  "feature_tests": {
+    "fail_to_pass": 9,
+    "pass_to_pass": 2434,
+    "criteria_coverage": {
+      "AC-1": [
+        "test_ac1_either_option_alone_is_accepted"
+      ],
+      "AC-2": [
+        "test_ac2_both_options_raise_usage_error"
+      ],
+      "AC-3": [
+        "test_ac3_conflict_is_symmetric_and_order_independent"
+      ],
+      "AC-4": [
+        "test_ac4_defaults_do_not_count_as_provided"
+      ],
+      "AC-5": [
+        "test_ac5_environment_variables_count_as_provided"
+      ],
+      "AC-6": [
+        "test_ac6_multiple_conflicts_and_sequence_form"
+      ],
+      "AC-7": [
+        "test_ac7_misconfiguration_is_a_programming_error"
+      ]
+    }
+  },
+  "artifacts": {
+    "task_dir": "artifacts/tasks/click-option-conflicts-with",
+    "package_file_digests": {
+      "environment/Dockerfile": "123ac2d1327278beccc3512152eb6bc22624a1cd076c7248aa9b37a511ad66a2",
+      "instruction.md": "460cedbf1efbb989b75e1a02cc0a7ea86acbe75f041f38949b7a1b60f4fe7ef2",
+      "solution/solve.sh": "7e4ce275eedd843982d1991454769c8636f075023c22196674a90bac43fcd9b4",
+      "task.toml": "a18ddd24bb0689605ee5e91c73fc5dc2a60980c6a654ccb69f3d0a531f720aad",
+      "tests/fail_to_pass.json": "71ab146035622ab183f6b84b7407f48269261d8c1d4694d07d06faead67f922a",
+      "tests/pass_to_pass.json": "24c6780c755a9c097d8fe4ccf825e965e50349fc0a06c0f0cddb44103d89fc88",
+      "tests/test.sh": "27c2040b5399b77e28713a6a419d8e44945241029389bd3d6c441f2389f28ea4",
+      "tests/test_prism_option_conflicts_with.py": "466119c0f03797d94af8f3eb54b5982935f193bcb5925deb88eaab173280954f"
+    }
+  },
+  "integrity": {
+    "patch_sha256": "6799f3e98f4257557474f956b5bd875efc86d182bc7b26e80a967f3c1e050f35",
+    "note": "Digests bind this certificate to the exact package files that were validated."
+  },
+  "overall_status": "certified",
+  "failure_reasons": [],
+  "integrity_digest": {
+    "algorithm": "sha256-canonical-json",
+    "value": "cd1dc9900fca96b453f58b624e50cd4556b306ff0d474442c86d87c984f3ec01"
+  }
+}

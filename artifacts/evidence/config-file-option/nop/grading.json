@@ -1,0 +1,27 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 13,
+    "passed": 0,
+    "failing": [
+      "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults",
+      "tests/test_prism_config_file_option.py::test_ac2_precedence_cli_then_env_then_file_then_default",
+      "tests/test_prism_config_file_option.py::test_ac2b_option_position_does_not_matter",
+      "tests/test_prism_config_file_option.py::test_ac2c_config_is_loaded_before_other_options_are_processed",
+      "tests/test_prism_config_file_option.py::test_ac3_nested_tables_configure_subcommands",
+      "tests/test_prism_config_file_option.py::test_ac4_custom_loader_and_custom_decl",
+      "tests/test_prism_config_file_option.py::test_ac5_error_handling",
+      "tests/test_prism_config_file_option.py::test_ac5b_directory_is_not_accepted_as_config_file",
+      "tests/test_prism_config_file_option.py::test_ac6_absent_option_changes_nothing",
+      "tests/test_prism_config_file_option.py::test_ac7_merges_with_existing_default_map",
+      "tests/test_prism_config_file_option.py::test_ac7b_nested_tables_merge_recursively_with_existing_default_map",
+      "tests/test_prism_config_file_option.py::test_ac8_help_and_exposure",
+      "tests/test_prism_config_file_option.py::test_unknown_keys_are_ignored"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "failing": []
+  }
+}

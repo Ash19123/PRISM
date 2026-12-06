@@ -1,0 +1,113 @@
+{
+  "slug": "config-file-option",
+  "title": "config_option: load defaults from a file",
+  "change_type": "feature",
+  "priority": 80,
+  "category": "configuration-loading",
+  "user_problem": "Users want `tool --config settings.json` to supply option defaults, including per-subcommand sections. Click has `default_map` but nothing that loads it from a file.",
+  "capability": "Add a pre-configured eager `--config FILE` option decorator that merges a configuration file into `Context.default_map`.",
+  "specification": "Add the decorator `click.config_option(*param_decls, loader=None, **kwargs)` (defined in `click.decorators`, exported as `click.config_option`).\n\n**Behaviour**\n- Default declaration is `--config`; explicit `param_decls` replace it. It is built on `click.option` with these defaults (all overridable through kwargs): `type=click.Path(exists=True, dir_okay=False)`, `metavar=\"FILE\"`, `expose_value=False`, `is_eager=True`, `help=\"Read default option values from this file.\"`.\n- When the option is given, the file is loaded **before any other non-eager option is processed**, regardless of its position on the command line, and the resulting mapping is merged into `ctx.default_map`. Keys are parameter names; a nested mapping holds defaults for the subcommand of that name (standard `default_map` semantics).\n- Merge rule: nested mappings merge recursively; other values from the file replace existing `default_map` values; keys not in the file are kept. The original mapping object is not mutated.\n- Effective precedence, highest first: command line, environment variables, configuration file, option defaults. (Values already in `context_settings[\"default_map\"]` rank below the file.)\n- `loader` is an optional callable taking the path (str) and returning a mapping. The default loader reads UTF-8 JSON.\n- Failures are usage errors (`click.BadParameter` on the config option, exit code 2): an exception raised by the loader gives `Could not load configuration from '<path>': <error>`; a non-mapping result gives `Configuration in '<path>' must be a mapping of option names to values.`\n- Unknown keys are ignored. When the option is not given, `ctx.default_map` is left untouched (still `None` if it was `None`). Nothing is done while `ctx.resilient_parsing` is true.\n- Loading JSON must happen lazily: importing Click must not import `json`.\n",
+  "expected_behaviour": [
+    "`tool --config cfg.json deploy` applies the `deploy` section as defaults.",
+    "CLI flags still win."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "Config keys supply option defaults by parameter name."
+    },
+    {
+      "id": "AC-2",
+      "text": "Precedence is command line > environment > config file > option default."
+    },
+    {
+      "id": "AC-3",
+      "text": "Nested mappings configure subcommands and do not leak to others."
+    },
+    {
+      "id": "AC-4",
+      "text": "A custom loader and custom option names are supported."
+    },
+    {
+      "id": "AC-5",
+      "text": "Loader failures, bad JSON, non-mapping content and missing files are usage errors with specified messages."
+    },
+    {
+      "id": "AC-6",
+      "text": "Without the option, default_map is untouched."
+    },
+    {
+      "id": "AC-7",
+      "text": "File values merge over an existing default_map without dropping other keys."
+    },
+    {
+      "id": "AC-8",
+      "text": "The option renders as `--config FILE` in help and is not passed to the callback."
+    }
+  ],
+  "edge_cases": [
+    "option placed after other options",
+    "unknown keys",
+    "loader raising",
+    "nested subcommand tables",
+    "existing default_map"
+  ],
+  "affected_files": [
+    "src/click/decorators.py",
+    "src/click/__init__.py"
+  ],
+  "affected_symbols": [
+    "click.decorators.version_option",
+    "click.decorators.help_option",
+    "click.core.Context.default_map",
+    "click.core.Context.lookup_default"
+  ],
+  "proposed_api": [
+    {
+      "kind": "function",
+      "owner": "click.decorators",
+      "name": "config_option"
+    }
+  ],
+  "concept_terms": [
+    "config",
+    "file",
+    "defaults"
+  ],
+  "keywords": [
+    "config file",
+    "configuration",
+    "default_map",
+    "settings file"
+  ],
+  "api_surface": [
+    "click.config_option",
+    "Context.default_map merging"
+  ],
+  "interactions": [
+    "Context.default_map",
+    "eager options",
+    "envvar precedence",
+    "subcommand contexts"
+  ],
+  "test_scenarios": [
+    "defaults applied",
+    "precedence matrix",
+    "nested subcommands",
+    "custom loader",
+    "error handling",
+    "no-op when absent",
+    "merge semantics",
+    "help rendering"
+  ],
+  "existing_behaviour": "Context(default_map=...) can be set programmatically (docs: 'Overriding Defaults'). No decorator reads a file into it; shipped option decorators are version_option, help_option, confirmation_option and password_option.",
+  "difficulty": {
+    "estimated": "medium"
+  },
+  "authored_by": {
+    "kind": "coding-agent",
+    "tool": "Claude Code",
+    "model": "claude-sonnet-5-5",
+    "note": "Candidate bundle authored by a coding agent during development; not generated by a runtime LLM call."
+  }
+}

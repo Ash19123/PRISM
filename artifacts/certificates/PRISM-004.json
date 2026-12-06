@@ -1,0 +1,780 @@
+{
+  "schema_version": "prism.proof-certificate/v1",
+  "task_id": "PRISM-004",
+  "task_name": "prism/click-duration-param-type",
+  "repository": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "license": "BSD-3-Clause",
+  "generated_at": "2026-12-06T14:35:06+00:00",
+  "harbor_version": "0.25.0",
+  "provenance": {
+    "status": "passed",
+    "files": [
+      {
+        "path": "src/click/types.py",
+        "exists_at_baseline": true
+      },
+      {
+        "path": "src/click/__init__.py",
+        "exists_at_baseline": true
+      }
+    ],
+    "symbols": [
+      {
+        "id": "click.types.ParamType",
+        "path": "src/click/types.py",
+        "line": 65,
+        "kind": "class",
+        "found": true
+      },
+      {
+        "id": "click.types.convert_type",
+        "path": "src/click/types.py",
+        "line": 1347,
+        "kind": "function",
+        "found": true
+      },
+      {
+        "id": "click.types.UUIDParameterType",
+        "path": "src/click/types.py",
+        "line": 888,
+        "kind": "class",
+        "found": true
+      }
+    ],
+    "git": {
+      "head": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "expected": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "head_matches_pin": true,
+      "worktree_clean": true,
+      "dirty": []
+    },
+    "patch": {
+      "files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "additions": 129,
+      "deletions": 0,
+      "problems": []
+    }
+  },
+  "novelty": {
+    "status": "passed",
+    "evidence": [
+      "static overlap analysis: 0 existing public API units state the capability, 0 API collisions",
+      "docs paragraphs mentioning the concept (informational): 0",
+      "nearest existing APIs: click.types.UUIDParameterType (0.2), click.types.UUIDParameterType.convert (0.163), click.core.Parameter.human_readable_name (0.145)",
+      "behavioural check: 40/40 feature tests FAIL on the untouched baseline"
+    ],
+    "details": {
+      "candidate_description": "Add a built-in parameter type that parses human-friendly durations into `datetime.timedelta`, with optional bounds and automatic inference for `timedelta`.",
+      "existing_apis": [
+        {
+          "symbol": "click.types.UUIDParameterType",
+          "path": "src/click/types.py",
+          "line": 888,
+          "score": 0.2,
+          "summary": ""
+        },
+        {
+          "symbol": "click.types.UUIDParameterType.convert",
+          "path": "src/click/types.py",
+          "line": 891,
+          "score": 0.163,
+          "summary": ""
+        },
+        {
+          "symbol": "click.core.Parameter.human_readable_name",
+          "path": "src/click/core.py",
+          "line": 2452,
+          "score": 0.145,
+          "summary": "Returns the human readable name of this parameter. This is the same as the name for options, but the metavar for arguments."
+        },
+        {
+          "symbol": "click.types.DateTime",
+          "path": "src/click/types.py",
+          "line": 522,
+          "score": 0.136,
+          "summary": "The DateTime type converts date strings into `datetime` objects."
+        },
+        {
+          "symbol": "click.types.DateTime.__init__",
+          "path": "src/click/types.py",
+          "line": 547,
+          "score": 0.124,
+          "summary": ""
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "baseline": {
+    "status": "passed",
+    "reward": 0.0,
+    "expected_reward": 0.0,
+    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-duration-param-type -a nop -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\nop --no-delete -y",
+    "detail": {
+      "duration_s": 36.8,
+      "trial": {
+        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\nop\\2026-12-06__20-00-15\\click-duration-param-type__ZooKHN8\\result.json",
+        "trial_name": "click-duration-param-type__ZooKHN8",
+        "exception": null,
+        "rewards": {
+          "reward": 0.0
+        }
+      },
+      "grading": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 40,
+          "passed": 0,
+          "failing": [
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[0-expected12]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[0.5s-expected10]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[0s-expected13]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[1.5-expected11]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[1.5h-expected9]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[1h30m-expected7]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[1m30s250ms-expected14]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[1w2d3h4m5s-expected8]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[250ms-expected6]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[2h-expected3]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[2w-expected5]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[3d-expected4]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[45s-expected1]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[5m-expected2]",
+            "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]",
+            "tests/test_prism_duration_param_type.py::test_ac2_case_and_whitespace_tolerance[ 10m -expected1]",
+            "tests/test_prism_duration_param_type.py::test_ac2_case_and_whitespace_tolerance[1H30M-expected0]",
+            "tests/test_prism_duration_param_type.py::test_ac2_case_and_whitespace_tolerance[1h 30m-expected2]",
+            "tests/test_prism_duration_param_type.py::test_ac2_case_and_whitespace_tolerance[2D 12H-expected4]",
+            "tests/test_prism_duration_param_type.py::test_ac2_case_and_whitespace_tolerance[30 s-expected3]",
+            "tests/test_prism_duration_param_type.py::test_ac3_cli_reports_usage_error",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[   ]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[-5s]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1.2.3s]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1h,30m]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1h1h]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1h30]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1m 5]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[1x]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[5 minutes]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[abc]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[h]",
+            "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[m30]",
+            "tests/test_prism_duration_param_type.py::test_ac4_min_and_max_bounds",
+            "tests/test_prism_duration_param_type.py::test_ac5_timedelta_values_pass_through_and_are_bounded",
+            "tests/test_prism_duration_param_type.py::test_ac6_timedelta_python_type_is_inferred",
+            "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection",
+            "tests/test_prism_duration_param_type.py::test_no_float_rounding_surprises",
+            "tests/test_prism_duration_param_type.py::test_works_with_multiple_and_arguments"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\nop",
+      "evidence_dir": "artifacts/evidence/duration-param-type/nop"
+    }
+  },
+  "oracle": {
+    "status": "passed",
+    "reward": 1.0,
+    "expected_reward": 1.0,
+    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-duration-param-type -a oracle -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\oracle --no-delete -y",
+    "detail": {
+      "duration_s": 35.8,
+      "trial": {
+        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\oracle\\2026-12-06__20-02-40\\click-duration-param-type__GAgiS95\\result.json",
+        "trial_name": "click-duration-param-type__GAgiS95",
+        "exception": null,
+        "rewards": {
+          "reward": 1.0
+        }
+      },
+      "grading": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 40,
+          "passed": 40,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "passed": 2434,
+          "failing": []
+        }
+      },
+      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\duration-param-type\\oracle",
+      "evidence_dir": "artifacts/evidence/duration-param-type/oracle"
+    }
+  },
+  "regression": {
+    "status": "passed",
+    "baseline_passing": 2434,
+    "oracle_passing": 2434,
+    "regressions": []
+  },
+  "mutation": {
+    "status": "passed",
+    "killed": 29,
+    "total": 30,
+    "score": 0.967,
+    "threshold": 0.8,
+    "surviving": [
+      {
+        "id": "M20",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `match.group(2) is None and match.end() != len(stripped)` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 972,
+        "code": "if match.group(2) is None and match.end() != len(stripped):",
+        "status": "survived",
+        "detected": false,
+        "failing_tests": [],
+        "summary": "40 passed in 0.04s"
+      }
+    ],
+    "mutants": [
+      {
+        "id": "M01",
+        "operator": "constant",
+        "description": "Change a constant / default: `7` -> `8` (number)",
+        "file": "src/click/types.py",
+        "line": 918,
+        "code": "\"w\": 7 * 24 * 3600 * 1_000_000,",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[2w-expected5]"
+        ],
+        "summary": "1 failed, 5 passed in 0.03s"
+      },
+      {
+        "id": "M02",
+        "operator": "constant",
+        "description": "Change a constant / default: `3600` -> `3601` (number)",
+        "file": "src/click/types.py",
+        "line": 918,
+        "code": "\"w\": 7 * 24 * 3600 * 1_000_000,",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[2w-expected5]"
+        ],
+        "summary": "1 failed, 5 passed in 0.04s"
+      },
+      {
+        "id": "M03",
+        "operator": "constant",
+        "description": "Change a constant / default: `3600` -> `3601` (number)",
+        "file": "src/click/types.py",
+        "line": 919,
+        "code": "\"d\": 24 * 3600 * 1_000_000,",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[3d-expected4]"
+        ],
+        "summary": "1 failed, 4 passed in 0.03s"
+      },
+      {
+        "id": "M04",
+        "operator": "constant",
+        "description": "Change a constant / default: `1_000_000` -> `1000001` (number)",
+        "file": "src/click/types.py",
+        "line": 920,
+        "code": "\"h\": 3600 * 1_000_000,",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[2h-expected3]"
+        ],
+        "summary": "1 failed, 3 passed in 0.03s"
+      },
+      {
+        "id": "M05",
+        "operator": "constant",
+        "description": "Change a constant / default: `1_000_000` -> `1000001` (number)",
+        "file": "src/click/types.py",
+        "line": 922,
+        "code": "\"s\": 1_000_000,",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M06",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self.min = min` -> `pass` (assignment)",
+        "file": "src/click/types.py",
+        "line": 947,
+        "code": "self.min = min",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M07",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `info_dict[\"min\"] = None if self.min is None else self.min.to` -> `pass` (assignment)",
+        "file": "src/click/types.py",
+        "line": 952,
+        "code": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      },
+      {
+        "id": "M08",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `self.min is None` -> `not (self.min is None)` (condition)",
+        "file": "src/click/types.py",
+        "line": 952,
+        "code": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      },
+      {
+        "id": "M09",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/types.py",
+        "line": 952,
+        "code": "info_dict[\"min\"] = None if self.min is None else self.min.total_seconds()",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      },
+      {
+        "id": "M10",
+        "operator": "return_none",
+        "description": "Make a function return None: `return info_dict` -> `return None` (return value)",
+        "file": "src/click/types.py",
+        "line": 954,
+        "code": "return info_dict",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      },
+      {
+        "id": "M11",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `not stripped` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 958,
+        "code": "if not stripped:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[]"
+        ],
+        "summary": "1 failed, 20 passed in 0.04s"
+      },
+      {
+        "id": "M12",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `not stripped` -> `not (not stripped)` (condition)",
+        "file": "src/click/types.py",
+        "line": 958,
+        "code": "if not stripped:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M13",
+        "operator": "constant",
+        "description": "Change a constant / default: `0` -> `1` (number)",
+        "file": "src/click/types.py",
+        "line": 961,
+        "code": "total_us = 0",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M14",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/types.py",
+        "line": 966,
+        "code": "if match is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M15",
+        "operator": "boolop",
+        "description": "Swap and/or: `or` -> `and` (boolean operator)",
+        "file": "src/click/types.py",
+        "line": 969,
+        "code": "unit = (unit or \"s\").lower()",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M16",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `unit in seen or (match.group(2) is None and pos != 0)` -> `not (unit in seen or (match.group(2) is None and pos != 0))` (condition)",
+        "file": "src/click/types.py",
+        "line": 970,
+        "code": "if unit in seen or (match.group(2) is None and pos != 0):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M17",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/types.py",
+        "line": 970,
+        "code": "if unit in seen or (match.group(2) is None and pos != 0):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M18",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `!=` -> `==` (comparison)",
+        "file": "src/click/types.py",
+        "line": 970,
+        "code": "if unit in seen or (match.group(2) is None and pos != 0):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M19",
+        "operator": "constant",
+        "description": "Change a constant / default: `0` -> `1` (number)",
+        "file": "src/click/types.py",
+        "line": 970,
+        "code": "if unit in seen or (match.group(2) is None and pos != 0):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M20",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `match.group(2) is None and match.end() != len(stripped)` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 972,
+        "code": "if match.group(2) is None and match.end() != len(stripped):",
+        "status": "survived",
+        "detected": false,
+        "failing_tests": [],
+        "summary": "40 passed in 0.04s"
+      },
+      {
+        "id": "M21",
+        "operator": "constant",
+        "description": "Change a constant / default: `2` -> `3` (number)",
+        "file": "src/click/types.py",
+        "line": 979,
+        "code": "total_us += (2 * numerator + denominator) // (2 * denominator)",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M22",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `<` -> `<=` (comparison)",
+        "file": "src/click/types.py",
+        "line": 981,
+        "code": "while pos < len(stripped) and stripped[pos].isspace():",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M23",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `isinstance(value, timedelta)` -> `not (isinstance(value, timedelta))` (condition)",
+        "file": "src/click/types.py",
+        "line": 989,
+        "code": "if isinstance(value, timedelta):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.03s"
+      },
+      {
+        "id": "M24",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self.fail(\n                    _(\"{value!r} is not a valid d` -> `pass` (call)",
+        "file": "src/click/types.py",
+        "line": 994,
+        "code": "self.fail(",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac3_invalid_values_are_rejected[]"
+        ],
+        "summary": "1 failed, 20 passed in 0.04s"
+      },
+      {
+        "id": "M25",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `self.min is not None and duration < self.min` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 1001,
+        "code": "if self.min is not None and duration < self.min:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac4_min_and_max_bounds"
+        ],
+        "summary": "1 failed, 34 passed in 0.05s"
+      },
+      {
+        "id": "M26",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/types.py",
+        "line": 1001,
+        "code": "if self.min is not None and duration < self.min:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M27",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `<` -> `<=` (comparison)",
+        "file": "src/click/types.py",
+        "line": 1001,
+        "code": "if self.min is not None and duration < self.min:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac4_min_and_max_bounds"
+        ],
+        "summary": "1 failed, 34 passed in 0.06s"
+      },
+      {
+        "id": "M28",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `self.max is not None and duration > self.max` -> `not (self.max is not None and duration > self.max)` (condition)",
+        "file": "src/click/types.py",
+        "line": 1010,
+        "code": "if self.max is not None and duration > self.max:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac1_accepted_formats[90-expected0]"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M29",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/types.py",
+        "line": 1022,
+        "code": "if self.min is None and self.max is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      },
+      {
+        "id": "M30",
+        "operator": "return_none",
+        "description": "Make a function return None: `return \"DURATION\"` -> `return None` (return value)",
+        "file": "src/click/types.py",
+        "line": 1023,
+        "code": "return \"DURATION\"",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_duration_param_type.py::test_ac7_public_api_and_introspection"
+        ],
+        "summary": "1 failed, 37 passed in 0.05s"
+      }
+    ]
+  },
+  "diversity": {
+    "status": "passed",
+    "evidence": [
+      "vs group-aliases: distinct (symbols 0.00, api 0.00, text 0.09, same category: False)",
+      "vs option-help-groups: distinct (symbols 0.00, api 0.00, text 0.12, same category: False)",
+      "vs option-conflicts-with: distinct (symbols 0.00, api 0.00, text 0.14, same category: False)",
+      "vs choice-enum-class: similar (symbols 0.00, api 0.00, text 0.12, same category: True)"
+    ],
+    "comparisons": [
+      {
+        "a": "group-aliases",
+        "b": "duration-param-type",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.033,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 0.0,
+        "text_similarity": 0.093
+      },
+      {
+        "a": "option-help-groups",
+        "b": "duration-param-type",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.045,
+        "interaction_jaccard": 0.143,
+        "file_jaccard": 0.0,
+        "text_similarity": 0.124
+      },
+      {
+        "a": "option-conflicts-with",
+        "b": "duration-param-type",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.037,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 0.0,
+        "text_similarity": 0.144
+      },
+      {
+        "a": "choice-enum-class",
+        "b": "duration-param-type",
+        "verdict": "similar",
+        "reasons": [],
+        "same_category": true,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.053,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 0.5,
+        "text_similarity": 0.115
+      }
+    ]
+  },
+  "feature_tests": {
+    "fail_to_pass": 40,
+    "pass_to_pass": 2434,
+    "criteria_coverage": {
+      "AC-1": [
+        "test_ac1_accepted_formats"
+      ],
+      "AC-2": [
+        "test_ac2_case_and_whitespace_tolerance"
+      ],
+      "AC-3": [
+        "test_ac3_invalid_values_are_rejected",
+        "test_ac3_cli_reports_usage_error"
+      ],
+      "AC-4": [
+        "test_ac4_min_and_max_bounds"
+      ],
+      "AC-5": [
+        "test_ac5_timedelta_values_pass_through_and_are_bounded"
+      ],
+      "AC-6": [
+        "test_ac6_timedelta_python_type_is_inferred"
+      ],
+      "AC-7": [
+        "test_ac7_public_api_and_introspection"
+      ]
+    }
+  },
+  "artifacts": {
+    "task_dir": "artifacts/tasks/click-duration-param-type",
+    "package_file_digests": {
+      "environment/Dockerfile": "123ac2d1327278beccc3512152eb6bc22624a1cd076c7248aa9b37a511ad66a2",
+      "instruction.md": "fc18f793446280df03cf3072c8c1009305af2d70dafbfde6502a4670911811c7",
+      "solution/solve.sh": "f58533ab6d1611f24023392536b9dc49ff3f1a7e14880cbd5c61302cd17593b6",
+      "task.toml": "86b7e4f379259102ad4127044194ee981e2fac2cd45317dbd39310d13b7f6a77",
+      "tests/fail_to_pass.json": "1c630d453dc80425f4f5f522708f92cbfed567724cea518dc1a5607d3f303651",
+      "tests/pass_to_pass.json": "24c6780c755a9c097d8fe4ccf825e965e50349fc0a06c0f0cddb44103d89fc88",
+      "tests/test.sh": "27c2040b5399b77e28713a6a419d8e44945241029389bd3d6c441f2389f28ea4",
+      "tests/test_prism_duration_param_type.py": "4563e2cae6f1aab830bf6a18c43ed38121a1dab3a74830e4bcc244c730e773a5"
+    }
+  },
+  "integrity": {
+    "patch_sha256": "c78777c170464db9f88af91c047ab229203a9d5ee5951a654fe7f58487e948fb",
+    "note": "Digests bind this certificate to the exact package files that were validated."
+  },
+  "overall_status": "certified",
+  "failure_reasons": [],
+  "integrity_digest": {
+    "algorithm": "sha256-canonical-json",
+    "value": "5f75c75f31ddaae52ca047a5bde1178fbcde9984342c63a02a2d6b2dae086937"
+  }
+}

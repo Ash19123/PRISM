@@ -1,0 +1,114 @@
+{
+  "slug": "duration-param-type",
+  "title": "Duration parameter type (click.DURATION)",
+  "change_type": "feature",
+  "priority": 60,
+  "category": "type-conversion",
+  "user_problem": "Timeouts and intervals are usually typed as `30s`, `5m` or `1h30m`, but Click only has numeric types, forcing every CLI to re-implement duration parsing.",
+  "capability": "Add a built-in parameter type that parses human-friendly durations into `datetime.timedelta`, with optional bounds and automatic inference for `timedelta`.",
+  "specification": "Add a duration parameter type to Click.\n\n**API**\n- `click.Duration(min=None, max=None)`, a `click.ParamType` subclass with `name = \"duration\"`, and the module-level instance `click.DURATION = Duration()`. Both are exported from the top-level `click` package (and defined in `click.types`).\n- `min` / `max` are optional `datetime.timedelta` bounds, inclusive.\n- `repr(click.DURATION)` is `\"DURATION\"`; for a bounded instance it is `Duration(min=..., max=...)`.\n- `to_info_dict()` additionally contains `\"min\"` and `\"max\"` as seconds (float) or `None`.\n- `click.types.convert_type(datetime.timedelta)` returns `click.DURATION`, so `type=timedelta` and a `timedelta` default select it automatically.\n\n**Parsing**\n- A duration is one or more `<number><unit>` terms, optionally separated by whitespace; surrounding whitespace is ignored. Units (case-insensitive): `w`, `d`, `h`, `m` (minutes), `s`, `ms`. Numbers are non-negative integers or decimals (`1.5h`).\n- A bare number with no unit (`90`, `1.5`) is a count of seconds and must be the only term.\n- Each unit may appear at most once. Anything else (empty/blank text, unknown units, negative numbers, a trailing number without a unit like `1h30`, repeated units) fails with `BadParameter` whose message is `<repr of the value> is not a valid duration.`\n- Fractions are interpreted exactly (not through binary floating point) and rounded half up to whole microseconds.\n- A `timedelta` value passed to `convert` (for example a default) is accepted unchanged; bounds apply to it too.\n- Bounds: a shorter value fails with a message containing `is shorter than the minimum duration of <min>`, a longer one with `is longer than the maximum duration of <max>` (`<min>`/`<max>` are the `str()` of the timedelta).\n- Importing Click must not import any additional standard-library modules beyond `re` and `datetime` for this feature.\n",
+  "expected_behaviour": [
+    "`--wait 1h30m` yields `timedelta(hours=1, minutes=30)`.",
+    "`--wait soon` exits with code 2."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "Numbers with w/d/h/m/s/ms units and bare seconds parse to the exact timedelta."
+    },
+    {
+      "id": "AC-2",
+      "text": "Units are case-insensitive and whitespace is tolerated."
+    },
+    {
+      "id": "AC-3",
+      "text": "Malformed values raise BadParameter with 'is not a valid duration'."
+    },
+    {
+      "id": "AC-4",
+      "text": "min/max bounds are inclusive and produce minimum/maximum messages."
+    },
+    {
+      "id": "AC-5",
+      "text": "timedelta values pass through convert unchanged and are bounds-checked."
+    },
+    {
+      "id": "AC-6",
+      "text": "type=timedelta and timedelta defaults infer the duration type."
+    },
+    {
+      "id": "AC-7",
+      "text": "Public names, repr, name and info dict are exposed as specified."
+    }
+  ],
+  "edge_cases": [
+    "fractional values without float error",
+    "repeated units",
+    "bare number plus unit mix",
+    "negative durations",
+    "zero duration"
+  ],
+  "affected_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "affected_symbols": [
+    "click.types.ParamType",
+    "click.types.convert_type",
+    "click.types.UUIDParameterType"
+  ],
+  "proposed_api": [
+    {
+      "kind": "class",
+      "owner": "click.types",
+      "name": "Duration"
+    },
+    {
+      "kind": "constant",
+      "owner": "click.types",
+      "name": "DURATION"
+    }
+  ],
+  "concept_terms": [
+    "duration",
+    "timedelta"
+  ],
+  "keywords": [
+    "duration",
+    "timedelta",
+    "timeout",
+    "interval",
+    "parse time"
+  ],
+  "api_surface": [
+    "click.Duration",
+    "click.DURATION",
+    "convert_type(timedelta)"
+  ],
+  "interactions": [
+    "convert_type inference",
+    "default conversion",
+    "Option(multiple=True)",
+    "Argument"
+  ],
+  "test_scenarios": [
+    "format parsing",
+    "case/whitespace",
+    "invalid input",
+    "bounds",
+    "default/pass-through",
+    "type inference",
+    "introspection",
+    "numeric precision"
+  ],
+  "existing_behaviour": "Built-in types: STRING, INT, FLOAT, BOOL, UUID, DateTime, Path, File, Choice, ranges. `type=timedelta` falls through to FuncParamType(timedelta) which cannot parse strings.",
+  "difficulty": {
+    "estimated": "medium"
+  },
+  "authored_by": {
+    "kind": "coding-agent",
+    "tool": "Claude Code",
+    "model": "claude-sonnet-5-5",
+    "note": "Candidate bundle authored by a coding agent during development; not generated by a runtime LLM call."
+  }
+}
