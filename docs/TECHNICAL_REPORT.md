@@ -32,10 +32,15 @@ directory tree. All facts are *observed*; any LLM interpretation is stored separ
 Heuristics over signatures, raises, docstrings and parameters produce 294 contracts and *extension points* (where a new
 feature can attach). Candidates are grounded against these: every `affected_symbol` must resolve in the AST.
 
-## 7. Candidate generation
-Candidates come from an authored library (`backend/data/candidates/<slug>/`: `candidate.json`, `reference.patch`,
-`test_prism_*.py`), written by Claude Code and labelled as such, or from the optional runtime LLM. Nine candidates were
-proposed. A change-type gate rejects bug fixes/refactors/docs.
+## 7. Candidate generation and variation strategy
+Candidates are synthesized at run time by six operators (`synthesizer.py`): type-checks, help-section, invoke-hooks,
+option-count, confirm-attempts, command-order. A seed chooses each operator's target and public names (25 variants in
+total). The operator edits a pristine export of the pinned commit through AST anchors (`source_edit.py`), takes
+`git diff` as the reference patch, and writes the instruction and tests for the same parameters. Variation across runs:
+an unseeded run skips variants already certified on that machine. Variation within a run: one candidate per operator,
+each in its own behavioural category. No model is called. A provider-agnostic model hook can add proposals but has not
+been exercised. Two stored negative controls accompany every run. The seed-7 run had 8 candidates: 6 synthesized and 2
+controls. A change-type gate rejects bug fixes/refactors/docs.
 
 ## 8. Novelty analysis
 Three layers: (1) API-name collisions with existing public symbols; (2) concept-term co-occurrence inside one API doc unit
@@ -44,30 +49,30 @@ TF-IDF nearest APIs are recorded as evidence. A dynamic check follows in §10.
 
 ## 9. Diversity analysis
 Structured profile per candidate (category, symbols, API surface, files, interactions, scenarios). Duplicate if same category
-and symbol-Jaccard ≥ 0.5, symbol-Jaccard ≥ 0.75, same category and API-Jaccard ≥ 0.5, or TF-IDF cosine ≥ 0.6. Greedy by priority.
-Rejected: `option-mutually-exclusive` (75% shared symbols with `option-conflicts-with`).
+and symbol-Jaccard >= 0.5, symbol-Jaccard >= 0.75, same category and API-Jaccard >= 0.5, or TF-IDF cosine >= 0.6. Greedy by
+priority. In the seed-7 run no two synthesized candidates were duplicates; the closest pair (`command-examples` and the
+unused reserve `command-on-start`) was rated *similar* (text similarity 0.18).
 
 ## 10. Proof validation
 In a container with no network: run the baseline suite; install the feature tests; run with and without the reference patch.
 Requirements: every feature test fails on baseline and passes with the patch; all previously passing tests still pass
-(2434 each). fail_to_pass and pass_to_pass lists are derived from these runs. `choice-enum-class` was rejected here: its tests
-passed on the baseline.
+(2434 each). fail_to_pass and pass_to_pass lists are derived from these runs.
 
 ## 11. Mutation testing
 AST mutants restricted to lines added by the patch. Operators: compare, boolop, negate_condition, branch_removed,
-raise_removed, constant, statement_removed, return_none. At most 30 per task; threshold ≥ 0.8 over ≥ 8 mutants; timeouts count
-as detected, syntactically invalid mutants are excluded. Results: 29/29, 15/15, 25/25, 29/30, 26/30.
-`config-file-option` first scored 22/30 (73%) and was rejected; tests were then strengthened and it scored 26/30.
-Survivors: Duration line 972 (a branch whose removal is not observable through the specified behaviour); config_option lines 678 and 705
-(callback return value ignored since `expose_value=False`), 710 (`dir_okay` flip still yields exit code 2 via the loader error)
-and 711 (`metavar="FILE"` equals Click's default for file paths). These are reported in the certificates; none was suppressed.
+raise_removed, constant, statement_removed, return_none. At most 30 per task; threshold >= 0.8 over >= 8 mutants; timeouts
+count as detected, syntactically invalid mutants are excluded. Seed-7 results: 15/15, 14/14, 11/11, 30/30, 15/15, with no
+survivors. Read this with care: the operators write both the code and the tests from the same parameters, so a perfect
+score shows the tests pin down the patch, not that the feature is rich.
 
-## 12. Harbor packaging and validation
-Harbor 0.25.0 format (schema 1.4): `task.toml` (`[task]`, `[metadata]`, `[verifier] environment_mode="shared"`),
-`instruction.md`, `environment/Dockerfile`, `tests/test.sh`, `tests/test_prism_*.py`, `fail_to_pass.json`, `pass_to_pass.json`,
-`solution/solve.sh` (applies the reference patch). `test.sh` resets `tests/` to HEAD, adds the feature tests, runs the whole suite
-and grades *all* listed ids; reward 1 only if all pass. `validate_structure` loads the package through Harbor's own `TaskConfig`.
-Then `harbor run -a nop` (expected 0.0) and `-a oracle` (expected 1.0) run for real; all five packages produced 0.0 and 1.0.
+## 12. Harbor packaging, grading and validation
+Harbor 0.25.0 format (schema 1.4): `task.toml` (`[task]`, `[metadata]` with the 40-char `base_commit`,
+`[verifier] environment_mode="shared"`), `instruction.md`, `environment/Dockerfile`, `tests/test.sh`,
+`tests/test_prism_*.py`, `fail_to_pass.json`, `pass_to_pass.json`, `solution/solve.sh`. `test.sh` resets `tests/` to HEAD,
+adds the feature tests and runs the whole suite. Reward: 0.0 if any regression test fails; otherwise the share of feature
+tests passing; no reward if the environment is broken. `validate_structure` loads the package through Harbor's own
+`TaskConfig`. `harbor run -a nop` (0.0) and `-a oracle` (1.0) ran for all five packages. Partial credit was checked with
+real Harbor runs: lower bound unenforced = 0.8667 (13/15); full solution breaking 2 existing tests = 0.0.
 
 ## 13. Proof Certificate
 Pydantic `ProofCertificate` with `provenance, novelty, baseline, oracle, regression, mutation, diversity` checks plus feature-test
@@ -75,23 +80,43 @@ details, artifacts and integrity. `overall_status` is derived: `certified` only 
 else `incomplete`. A sha256 seal over canonical JSON provides tamper evidence (`scripts/verify_certificate.py`).
 
 ## 14. Safety, AI usage and testing
-Generated patches/tests/mutants execute only in Docker: `--network none`, memory/CPU/pids limits, `--cap-drop ALL`, hard timeouts.
-Patch validation: declared files only, no test edits, forbidden-primitive scan, `git apply --check`. Test validation: acceptance-
-criteria coverage, no solution leaks, no private imports.
-AI: Claude Code (Claude Sonnet 5.5) authored the candidate library and the code; the optional runtime LLM is provider-agnostic and was
-**not exercised**. All verdicts come from deterministic code. Automated tests: 20 pytest tests (git/baseline integrity, patch application,
-candidate library, novelty/diversity logic, test validation, mutation, certificate seal, Harbor package generation, DB, API) in
-`backend/tests`; tests needing the pinned clone are marked `integration`. The pipeline run itself is the Docker-level integration test.
+Generated patches, tests and mutants are validated in Docker: `--network none`, memory/CPU/pids limits, `--cap-drop ALL`,
+hard timeouts. Patch validation: declared files only, no test edits, forbidden-primitive scan, `git apply --check`. Test
+validation: acceptance-criteria coverage, no solution leaks, no private imports.
+AI: Claude Code (Claude Sonnet 5.5) wrote the code, the operators and the stored bundles. No model is called at run time.
+All verdicts come from deterministic code. Unit tests are in `backend/tests`; the pipeline run is the integration test.
 
 ## 15. Known limitations
-* One permitted repository; candidates come from an authored library, so "generation" is curation + verification. The runtime-LLM
-  path is implemented but unexercised.
-* Mutation operators are syntactic; some survivors are equivalent mutants and no automatic equivalence detection exists.
-* No line/branch coverage measurement. Tests are validated by behaviour (f2p/p2p) and mutation only.
-* Novelty is heuristic over text/AST; it cannot prove a feature is absent from every downstream fork.
-* Developed and validated on Windows 11 + Docker Desktop; other hosts untested. A full run takes ~15 minutes.
-* Test-id parsing relies on `pytest -rA` output; ids containing ` - ` may be truncated.
+* One permitted repository. Generation is bounded by six hand-written operators and 25 variants; the tasks are small,
+  single-file features.
+* Variants of one operator are near-duplicates across runs (same behaviour, different names or target).
+* Tests check names and behaviour stated in the instruction, but are written by the same operator as the reference patch.
+  A manual review removed assertions on unstated error wording, and differently written solutions for the five seed-7
+  tasks passed the tests (checked on Windows, outside Harbor).
+* Mutation operators are syntactic; there is no equivalent-mutant detection and no coverage measurement.
+* Novelty is heuristic over text/AST. A name search of upstream main (commit 08b803c, 2026-11-16) found none of the five
+  seed-7 API names; this cannot rule out the behaviour existing under another name.
+* The model hook is untested against a real model.
+* A full run takes about 15 minutes. Test-id parsing relies on `pytest -rA` output.
 
 ## 16. Future work
-Run the LLM generation path with a live key and measure acceptance; add coverage-guided mutant selection and equivalent-mutant
-heuristics; more repositories; multi-run flakiness checks (repeat Harbor trials); signed certificates (asymmetric keys).
+Model-driven generation with a feedback loop from the gates; richer operators that compose; more repositories; repeated
+Harbor trials to detect flakiness; asymmetric signatures on certificates.
+
+## 17. Failure cases and manual fixes
+| What happened | How it was caught | Resolution |
+|---|---|---|
+| option-count patch broke 8 existing Click tests (`len()` on a non-list default) | stage 11, candidate rejected, reserve promoted | manual fix to the operator |
+| Tests required error wording the instructions never stated | manual review | assertions removed; a unit test now guards this |
+| Two tests passed without the patch | local variant check before packaging | tests rewritten |
+| Laptop standby stopped Docker mid-run; Harbor returned no reward | stage 14 rejected the candidates | run repeated with the machine kept awake |
+| Docker Desktop lost cgroup CPU support | stage 3 aborted the run | full WSL restart |
+| Earlier library task scored 73% on mutation | stage 12 rejected it | tests strengthened (library era) |
+
+## 18. Reused components and core assumptions
+Reused: Harbor 0.25.0 (task format and runner), Docker, git, pytest, Python `ast`, FastAPI, Pydantic, httpx, SQLite, React,
+React Router, React Flow, Recharts, Tailwind, Lucide, Vite. The target repository is pallets/click (BSD-3-Clause).
+Assumptions: the pinned commit's test suite passes in the container; Docker is available with cgroup limits; the build step
+can reach GitHub and PyPI (test execution needs no network); a feature is new if its API names are absent and its tests fail
+on the baseline.
+
