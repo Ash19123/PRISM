@@ -25,7 +25,7 @@ Four further candidates were deliberately **rejected** by the gates (see `docs/U
 * Execution evidence (Harbor commands, grading JSON, pytest tails): `artifacts/evidence/`
 * Run snapshot (restores the UI on a fresh clone): `artifacts/run-snapshot.json`
 
-## Architecture
+## Architecture 
 
 ```
 frontend (React/TS/Vite/Tailwind/Recharts/React Flow)  ──REST+SSE──▶  backend (FastAPI + SQLite)
