@@ -51,9 +51,9 @@ function Shell() {
         </nav>
         <div className="space-y-2 border-t border-line px-5 py-4 text-xs text-mute">
           <div className="flex items-center justify-between"><span className="flex items-center gap-2"><Boxes size={13} />Docker</span>
-            <Badge status={health ? (health.docker.available ? "passed" : "failed") : "pending"} label={health ? (health.docker.available ? "READY" : "DOWN") : "…"} /></div>
+            <Badge status={health ? (health.read_only ? "not_run" : health.docker.available ? "passed" : "failed") : "pending"} label={health ? (health.read_only ? "NOT HOSTED" : health.docker.available ? "READY" : "DOWN") : "…"} /></div>
           <div className="flex items-center justify-between"><span className="flex items-center gap-2"><Activity size={13} />Harbor</span>
-            <span className="mono text-slate-300">{health?.harbor?.version ?? "—"}</span></div>
+            <span className="mono text-slate-300">{health?.read_only ? "recorded" : health?.harbor?.version ?? "—"}</span></div>
           <div className="flex items-center justify-between"><span>LLM</span>
             <Badge status={health?.llm?.configured ? "passed" : "not_run"} label={health?.llm?.configured ? "CONFIGURED" : "NOT CONFIGURED"} /></div>
         </div>
@@ -68,6 +68,12 @@ function Shell() {
             <Bell size={16} /><span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 text-[11px] font-semibold text-white">P</span>
           </div>
         </header>
+        {health?.read_only && (
+          <div className="border-b border-warn/30 bg-warn/10 px-6 py-2 text-xs text-warn">
+            <b>Read-only showcase.</b> You are viewing the results of a recorded pipeline run. Starting a new run needs Docker and Harbor: clone{" "}
+            <a className="underline" href="https://github.com/Ash19123/PRISM" target="_blank" rel="noreferrer">the repository</a> and run it locally.
+          </div>
+        )}
         <div className="mx-auto max-w-[1400px] px-6 py-6">
           <Routes>
             <Route path="/" element={<CommandCenter health={health} />} />

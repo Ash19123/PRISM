@@ -79,8 +79,8 @@ export default function CommandCenter({ health }: { health: J }) {
                 </div>
               </div>
             )}
-            <button className="btn-primary w-full justify-center py-3 text-[15px]" disabled={starting || !!active || !repo} onClick={start}>
-              <Play size={16} />{active ? "RUN IN PROGRESS…" : starting ? "STARTING…" : "START GENERATION"}
+            <button className="btn-primary w-full justify-center py-3 text-[15px]" disabled={starting || !!active || !repo || health?.read_only} onClick={start}>
+              <Play size={16} />{health?.read_only ? "DISABLED IN SHOWCASE" : active ? "RUN IN PROGRESS…" : starting ? "STARTING…" : "START GENERATION"}
             </button>
             {active && <Link className="block text-center text-xs text-indigo-300 hover:underline" to={`/pipeline?run=${active}`}>Open live run {active} →</Link>}
             <ErrorBox error={startErr} />
@@ -88,7 +88,7 @@ export default function CommandCenter({ health }: { health: J }) {
         </div>
       </Card>
 
-      {health && (!health.llm.configured || !health.docker.available) && (
+      {health && !health.read_only && (!health.llm.configured || !health.docker.available) && (
         <div className="space-y-2">
           {!health.docker.available && <div className="flex items-start gap-3 rounded-lg border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-bad"><AlertTriangle size={17} className="mt-0.5 shrink-0" /><span><b>Docker is not available</b> — validation stages will fail rather than be skipped. {health.docker.info}</span></div>}
           {!health.llm.configured && <div className="flex items-start gap-3 rounded-lg border border-warn/40 bg-warn/10 px-4 py-3 text-sm text-warn"><Cpu size={17} className="mt-0.5 shrink-0" /><span><b>No LLM configured.</b> {health.llm.message} Nothing in this application is labelled LLM-generated unless a model actually produced it.</span></div>}

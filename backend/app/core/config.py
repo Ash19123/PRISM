@@ -57,6 +57,8 @@ class Settings:
     container_scripts_dir: Path = ROOT / "backend" / "container_scripts"
     harbor_bin: str = field(default_factory=lambda: _env("HARBOR_BIN") or find_harbor())
     docker_bin: str = field(default_factory=lambda: _env("DOCKER_BIN") or "docker")
+    # Hosted showcase: serve recorded results only; never start pipeline runs.
+    read_only: bool = field(default_factory=lambda: _env("PRISM_READ_ONLY").lower() in ("1", "true", "yes"))
     # Timeouts (seconds)
     docker_build_timeout: int = 1200
     test_timeout: int = 900

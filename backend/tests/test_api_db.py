@@ -32,3 +32,13 @@ def test_api_health_and_empty_runs(temp_db):
     assert c.get("/api/pipeline/runs").json()["runs"] == []
     assert c.get("/api/validation/certificates").status_code in (200, 404)
     assert c.get("/api/pipeline/runs/nope").status_code == 404
+
+
+def test_read_only_mode_refuses_to_start_runs(temp_db, monkeypatch):
+    from app.main import app
+    monkeypatch.setattr(settings, "read_only", True)
+    c = TestClient(app)
+    assert c.get("/api/health").json()["read_only"] is True
+    assert c.post("/api/pipeline/runs", json={"repository": "pallets/click"}).status_code == 403
+    assert c.get("/api/pipeline/runs").json()["runs"] == []
+    assert c.get("/api/does-not-exist").status_code == 404

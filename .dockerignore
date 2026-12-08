@@ -1,0 +1,13 @@
+.git
+.venv
+.claude
+data
+scratch
+demo
+**/node_modules
+**/__pycache__
+**/*.pyc
+frontend/dist
+artifacts/harbor-jobs
+*.pdf
+.env

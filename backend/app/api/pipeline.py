@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 
 from ..core import database as dbm
-from ..core.config import get_repository
+from ..core.config import get_repository, settings
 from ..schemas import RunStarted, StartRunRequest
 from ..services import pipeline as pl
 from .deps import resolve_run
@@ -17,6 +17,8 @@ router = APIRouter(prefix="/api/pipeline", tags=["pipeline"])
 
 @router.post("/runs", response_model=RunStarted)
 def start(req: StartRunRequest):
+    if settings.read_only:
+        raise HTTPException(403, "This is a read-only showcase of a recorded run. Run PRISM locally to start a generation.")
     try:
         repo = get_repository(req.repository)
     except ValueError as e:
