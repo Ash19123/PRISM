@@ -71,6 +71,10 @@ class Settings:
     min_mutation_score: float = 0.8
     min_mutants: int = 8
     required_tasks: int = 5
+    # Where candidates come from: synth (generated at run time), library (stored bundles) or both.
+    candidate_source: str = field(default_factory=lambda: _env("PRISM_SOURCE") or "synth")
+    # Fixed seed reproduces a batch exactly; unset picks a new one and skips certified variants.
+    seed: str = field(default_factory=lambda: _env("PRISM_SEED"))
     # LLM abstraction (optional)
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER"))
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL"))
@@ -84,6 +88,10 @@ class Settings:
     @property
     def work_dir(self) -> Path:
         return self.data_dir / "work"
+
+    @property
+    def ledger_path(self) -> Path:
+        return self.data_dir / "certified_variants.json"
 
     @property
     def db_path(self) -> Path:

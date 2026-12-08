@@ -1,0 +1,72 @@
+t_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-38;5;91m]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-[1mx y]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-p\xeache \U0001f351]
+PASSED tests/test_utils/test_style.py::test_styling[styles63-\x1b[38;2;135;0;175m\x1b[48;5;91m\x1b[1m\x1b[2m\x1b[4m\x1b[53m\x1b[3m\x1b[5m\x1b[7m\x1b[9m-x\ny]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[banana-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[BLACK-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[red-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[True-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[False-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[-1-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[256-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[0.0-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value9-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value10-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value11-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value12-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value13-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value14-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value15-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value16-bg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-fg]
+PASSED tests/test_utils/test_style.py::test_styling_invalid_color[value17-bg]
+PASSED tests/test_utils/test_style.py::test_unstyle_exception_message
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[?25lx y\x1b[?25h-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:2:255:0:0mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[38:5:200mx y\x1b[0m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[<0;1;1Mx y\x1b[<0;1;1m-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[\x1b[0 qx y-x y]
+PASSED tests/test_utils/test_style.py::test_unstyle_other_ansi[x\x1b[3~y-xy]
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_prism_option_at_most.py::test_stored_and_default - TypeErro...
+FAILED tests/test_prism_option_at_most.py::test_requires_multiple[attrs0] - T...
+FAILED tests/test_prism_option_at_most.py::test_requires_multiple[attrs1] - T...
+FAILED tests/test_prism_option_at_most.py::test_negative_rejected[attrs0] - T...
+FAILED tests/test_prism_option_at_most.py::test_negative_rejected[attrs1] - T...
+FAILED tests/test_prism_option_at_most.py::test_inverted_rejected_and_zero_allowed
+FAILED tests/test_prism_option_at_most.py::test_too_few[0] - TypeError: Param...
+FAILED tests/test_prism_option_at_most.py::test_too_few[1] - TypeError: Param...
+FAILED tests/test_prism_option_at_most.py::test_too_many - TypeError: Paramet...
+FAILED tests/test_prism_option_at_most.py::test_inclusive_range[1] - TypeErro...
+FAILED tests/test_prism_option_at_most.py::test_inclusive_range[2] - TypeErro...
+FAILED tests/test_prism_option_at_most.py::test_inclusive_range[3] - TypeErro...
+FAILED tests/test_prism_option_at_most.py::test_environment_values_are_checked
+FAILED tests/test_prism_option_at_most.py::test_default_is_checked - TypeErro...
+FAILED tests/test_prism_option_at_most.py::test_resilient_parsing_skips_check
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.99s
+pytest exit code: 1

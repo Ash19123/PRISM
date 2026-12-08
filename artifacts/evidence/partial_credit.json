@@ -1,0 +1,19 @@
+{
+  "task": "click-option-at-most",
+  "runs": [
+    {
+      "case": "partial",
+      "reward": 0.8667,
+      "feature_passed": "13/15",
+      "regression_passed": "2434/2434",
+      "expected": 0.8667
+    },
+    {
+      "case": "regression",
+      "reward": 0.0,
+      "feature_passed": "15/15",
+      "regression_passed": "2432/2434",
+      "expected": 0.0
+    }
+  ]
+}

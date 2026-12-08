@@ -21,11 +21,12 @@ from pathlib import Path
 from .execution_engine import environment_dockerfile
 
 TEST_SH = r'''#!/bin/bash
-# PRISM verifier. Reward is 1 only if every fail_to_pass test AND every
-# pass_to_pass test passes; otherwise 0. Results are written to /logs/verifier.
+# PRISM verifier. Reward: 0.0 if any pass_to_pass (regression) test fails; otherwise
+# the share of fail_to_pass (feature) tests that pass (1.0 when all do). If the
+# environment itself is broken no reward is written. Results go to /logs/verifier.
 set -u
 mkdir -p /logs/verifier
-cd /app/repo || { echo 0 > /logs/verifier/reward.txt; exit 0; }
+cd /app/repo || { echo "environment error: /app/repo missing" >&2; exit 1; }
 
 # Grade against the original test suite: discard any edits made under tests/.
 git checkout -q HEAD -- tests
@@ -49,14 +50,17 @@ f2p = json.load(open("/tests/fail_to_pass.json"))
 p2p = json.load(open("/tests/pass_to_pass.json"))
 missing_f = [t for t in f2p if outcomes.get(t) != "PASSED"]
 missing_p = [t for t in p2p if outcomes.get(t) != "PASSED"]
-ok = not missing_f and not missing_p
+if missing_p or not f2p:
+    reward = 0.0
+else:
+    reward = round((len(f2p) - len(missing_f)) / len(f2p), 4)
 report = {
-    "reward": 1.0 if ok else 0.0,
+    "reward": reward,
     "fail_to_pass": {"total": len(f2p), "passed": len(f2p) - len(missing_f), "failing": missing_f[:50]},
     "pass_to_pass": {"total": len(p2p), "passed": len(p2p) - len(missing_p), "failing": missing_p[:50]},
 }
 json.dump(report, open("/logs/verifier/grading.json", "w"), indent=2)
-open("/logs/verifier/reward.txt", "w").write("1" if ok else "0")
+open("/logs/verifier/reward.txt", "w").write(str(reward))
 print(json.dumps(report))
 PY
 '''

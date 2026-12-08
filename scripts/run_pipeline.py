@@ -1,9 +1,24 @@
-"""Run the PRISM pipeline from the command line (blocking). Usage: python scripts/run_pipeline.py"""
+"""Run the PRISM pipeline from the command line (blocking).
+
+Usage: python scripts/run_pipeline.py [--seed N] [--source synth|library|both]
+"""
+import argparse
+import os
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+
+parser = argparse.ArgumentParser()
+parser.add_argument("repository", nargs="?")
+parser.add_argument("--seed", type=int, help="reproduce a batch exactly")
+parser.add_argument("--source", choices=["synth", "library", "both"])
+args = parser.parse_args()
+if args.seed is not None:
+    os.environ["PRISM_SEED"] = str(args.seed)
+if args.source:
+    os.environ["PRISM_SOURCE"] = args.source
 
 from app.core import database as dbm  # noqa: E402
 from app.services import pipeline  # noqa: E402
@@ -11,7 +26,7 @@ from app.services import pipeline  # noqa: E402
 
 def main() -> int:
     dbm.init_db()
-    run_id = pipeline.start_run(sys.argv[1] if len(sys.argv) > 1 else None)
+    run_id = pipeline.start_run(args.repository)
     last = 0
     while True:
         for ev in dbm.list_events(run_id, after_id=last):

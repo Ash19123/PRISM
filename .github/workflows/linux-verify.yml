@@ -1,0 +1,37 @@
+# Clean-machine check: fresh clone on Ubuntu, documented setup, unit tests, full factory run.
+name: linux-verify
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "scripts/**", ".github/workflows/linux-verify.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Setup
+        run: bash scripts/setup.sh
+      - name: Unit tests
+        run: cd backend && ../.venv/bin/python -m pytest -q
+      - name: Factory run (seed 7)
+        run: .venv/bin/python scripts/run_pipeline.py --seed 7
+      - name: Verify certificates
+        run: .venv/bin/python scripts/verify_certificate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-run
+          path: |
+            artifacts/tasks
+            artifacts/certificates
+            artifacts/evidence

@@ -127,7 +127,7 @@ export default function RepoIntelligence({ health }: { health: J }) {
             <div className="rounded-lg border border-sky-400/30 bg-sky-500/5 p-4"><div className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-300"><Eye size={15} />Observed facts</div><p className="text-sm text-slate-300">Every symbol, signature, docstring, call-site, test reference and dependency on this page was extracted deterministically from the pinned commit and carries its source path and line number.</p></div>
             <div className="rounded-lg border border-violet-400/30 bg-violet-500/5 p-4"><div className="mb-2 flex items-center gap-2 text-sm font-semibold text-violet-300"><Cpu size={15} />LLM interpretations</div>
               <p className="text-sm text-slate-300">{health?.llm?.configured ? "An LLM is configured, but this run stored no interpretation documents." : health?.llm?.message ?? "Loading…"}</p>
-              <p className="mt-2 text-xs text-mute">None are shown because none exist: the submission run used the authored-candidate library and deterministic analysis only.</p></div>
+              <p className="mt-2 text-xs text-mute">None are shown because none exist: the recorded run called no language model. Candidates were assembled by operator templates and judged by deterministic checks.</p></div>
           </div></Section>}
       </>)}
     </div>

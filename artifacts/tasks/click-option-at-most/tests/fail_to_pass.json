@@ -1,0 +1,17 @@
+[
+  "tests/test_prism_option_at_most.py::test_default_is_checked",
+  "tests/test_prism_option_at_most.py::test_environment_values_are_checked",
+  "tests/test_prism_option_at_most.py::test_inclusive_range[1]",
+  "tests/test_prism_option_at_most.py::test_inclusive_range[2]",
+  "tests/test_prism_option_at_most.py::test_inclusive_range[3]",
+  "tests/test_prism_option_at_most.py::test_inverted_rejected_and_zero_allowed",
+  "tests/test_prism_option_at_most.py::test_negative_rejected[attrs0]",
+  "tests/test_prism_option_at_most.py::test_negative_rejected[attrs1]",
+  "tests/test_prism_option_at_most.py::test_requires_multiple[attrs0]",
+  "tests/test_prism_option_at_most.py::test_requires_multiple[attrs1]",
+  "tests/test_prism_option_at_most.py::test_resilient_parsing_skips_check",
+  "tests/test_prism_option_at_most.py::test_stored_and_default",
+  "tests/test_prism_option_at_most.py::test_too_few[0]",
+  "tests/test_prism_option_at_most.py::test_too_few[1]",
+  "tests/test_prism_option_at_most.py::test_too_many"
+]

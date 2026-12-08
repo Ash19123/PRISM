@@ -47,7 +47,7 @@ export default function TaskStudio() {
                   <div><div className="flex items-center gap-2"><span className="mono text-xs text-indigo-300">{c.task_id ?? "—"}</span><span className="mono text-xs text-mute">{c.slug}</span></div>
                     <h2 className="mt-1 text-xl font-semibold text-white">{c.title}</h2></div>
                   <div className="flex flex-wrap items-center gap-2"><Badge status={c.status} /><Pill tone="violet">{c.category}</Pill><Pill>{c.change_type}</Pill>
-                    <span title={c.source?.label}><Pill tone={c.source?.kind === "llm" ? "violet" : "indigo"}>{c.source?.kind === "llm" ? "LLM-proposed" : "authored by Claude Code"}</Pill></span></div>
+                    <span title={c.source?.label}><Pill tone={c.source?.kind === "llm" ? "violet" : "indigo"}>{({ llm: "LLM-proposed", synth: "generated this run", control: "negative control" } as Record<string, string>)[c.source?.kind] ?? "stored bundle"}</Pill></span></div>
                 </div>
                 <p className="mt-3 text-sm text-slate-300"><b className="text-white">User problem · </b>{c.user_problem}</p>
               </Card>

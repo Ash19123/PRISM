@@ -1,70 +1,28 @@
 {
   "schema_version": "prism.proof-certificate/v1",
   "task_id": "PRISM-001",
-  "task_name": "prism/click-group-aliases",
+  "task_name": "prism/click-confirm-attempts",
   "repository": "pallets/click",
   "repository_url": "https://github.com/pallets/click",
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "base_ref": "8.5.1",
   "license": "BSD-3-Clause",
-  "generated_at": "2026-12-06T14:35:05+00:00",
+  "generated_at": "2026-12-08T10:04:35+00:00",
   "harbor_version": "0.25.0",
   "provenance": {
     "status": "passed",
     "files": [
       {
-        "path": "src/click/core.py",
+        "path": "src/click/termui.py",
         "exists_at_baseline": true
       }
     ],
     "symbols": [
       {
-        "id": "click.core.Group",
-        "path": "src/click/core.py",
-        "line": 1671,
-        "kind": "class",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.add_command",
-        "path": "src/click/core.py",
-        "line": 1803,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.command",
-        "path": "src/click/core.py",
-        "line": 1814,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.group",
-        "path": "src/click/core.py",
-        "line": 1863,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.get_command",
-        "path": "src/click/core.py",
-        "line": 1959,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.resolve_command",
-        "path": "src/click/core.py",
-        "line": 2088,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Group.format_commands",
-        "path": "src/click/core.py",
-        "line": 1978,
-        "kind": "method",
+        "id": "click.termui.confirm",
+        "path": "src/click/termui.py",
+        "line": 289,
+        "kind": "function",
         "found": true
       }
     ],
@@ -77,10 +35,10 @@
     },
     "patch": {
       "files": [
-        "src/click/core.py"
+        "src/click/termui.py"
       ],
-      "additions": 54,
-      "deletions": 7,
+      "additions": 9,
+      "deletions": 0,
       "problems": []
     }
   },
@@ -88,47 +46,47 @@
     "status": "passed",
     "evidence": [
       "static overlap analysis: 0 existing public API units state the capability, 0 API collisions",
-      "docs paragraphs mentioning the concept (informational): 1",
-      "nearest existing APIs: click.core.Group.list_commands (0.306), click.core.Group (0.232), click.core.CommandCollection (0.2)",
-      "behavioural check: 9/9 feature tests FAIL on the untouched baseline"
+      "docs paragraphs mentioning the concept (informational): 0",
+      "nearest existing APIs: click.types.Choice.get_invalid_choice_message (0.269), click.types.ParamType.fail (0.175), click.exceptions.NoSuchOption (0.167)",
+      "behavioural check: 11/11 feature tests FAIL on the untouched baseline"
     ],
     "details": {
-      "candidate_description": "Let a subcommand be registered with one or more aliases that resolve to the same command, are shown next to the command in help, and never appear as separate commands.",
+      "candidate_description": "Let `click.confirm` stop after a chosen number of invalid answers using `attempts`.",
       "existing_apis": [
         {
-          "symbol": "click.core.Group.list_commands",
-          "path": "src/click/core.py",
-          "line": 1965,
-          "score": 0.306,
-          "summary": "Returns a list of subcommand names in the order they should appear."
+          "symbol": "click.types.Choice.get_invalid_choice_message",
+          "path": "src/click/types.py",
+          "line": 478,
+          "score": 0.269,
+          "summary": "Get the error message when the given choice is invalid."
         },
         {
-          "symbol": "click.core.Group",
-          "path": "src/click/core.py",
-          "line": 1671,
-          "score": 0.232,
-          "summary": "A group is a command that nests other commands (or more groups)."
+          "symbol": "click.types.ParamType.fail",
+          "path": "src/click/types.py",
+          "line": 215,
+          "score": 0.175,
+          "summary": "Helper method to fail with an invalid value message."
         },
         {
-          "symbol": "click.core.CommandCollection",
-          "path": "src/click/core.py",
-          "line": 2141,
-          "score": 0.2,
-          "summary": "A :class:`Group` that looks up subcommands on other groups. If a command is not found on this group, each registered source is checked in or"
+          "symbol": "click.exceptions.NoSuchOption",
+          "path": "src/click/exceptions.py",
+          "line": 232,
+          "score": 0.167,
+          "summary": "Raised if Click attempted to handle an option that does not exist."
         },
         {
-          "symbol": "click.decorators.group",
-          "path": "src/click/decorators.py",
-          "line": 263,
-          "score": 0.153,
+          "symbol": "click.exceptions.NoSuchCommand",
+          "path": "src/click/exceptions.py",
+          "line": 268,
+          "score": 0.167,
+          "summary": "Raised if Click attempted to handle a command that does not exist."
+        },
+        {
+          "symbol": "click.testing._FDCapture.stop",
+          "path": "src/click/testing.py",
+          "line": 105,
+          "score": 0.141,
           "summary": ""
-        },
-        {
-          "symbol": "click.core.Command.get_help_option_names",
-          "path": "src/click/core.py",
-          "line": 1178,
-          "score": 0.143,
-          "summary": "Returns the names for the help option."
         }
       ],
       "reasons": []
@@ -138,12 +96,12 @@
     "status": "passed",
     "reward": 0.0,
     "expected_reward": 0.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-group-aliases -a nop -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\nop --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-confirm-attempts -a nop -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\nop --no-delete -y",
     "detail": {
-      "duration_s": 47.4,
+      "duration_s": 61.1,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\nop\\2026-12-06__19-58-13\\click-group-aliases__xaASpRP\\result.json",
-        "trial_name": "click-group-aliases__xaASpRP",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\nop\\2026-12-08__15-25-14\\click-confirm-attempts__28qKd2s\\result.json",
+        "trial_name": "click-confirm-attempts__28qKd2s",
         "exception": null,
         "rewards": {
           "reward": 0.0
@@ -152,18 +110,20 @@
       "grading": {
         "reward": 0.0,
         "fail_to_pass": {
-          "total": 9,
+          "total": 11,
           "passed": 0,
           "failing": [
-            "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command",
-            "tests/test_prism_group_aliases.py::test_ac2_get_command_resolves_alias",
-            "tests/test_prism_group_aliases.py::test_ac3_list_commands_excludes_aliases",
-            "tests/test_prism_group_aliases.py::test_ac4_help_shows_aliases_next_to_name",
-            "tests/test_prism_group_aliases.py::test_ac5_canonical_name_reported",
-            "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error",
-            "tests/test_prism_group_aliases.py::test_ac7_groups_and_add_command_support_aliases",
-            "tests/test_prism_group_aliases.py::test_hidden_command_aliases_are_not_listed",
-            "tests/test_prism_group_aliases.py::test_unknown_command_still_errors"
+            "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]",
+            "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[2]",
+            "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[3]",
+            "tests/test_prism_confirm_attempts.py::test_default_and_abort_flag",
+            "tests/test_prism_confirm_attempts.py::test_empty_answer_without_default_counts",
+            "tests/test_prism_confirm_attempts.py::test_limit_below_one[-2]",
+            "tests/test_prism_confirm_attempts.py::test_limit_below_one[0]",
+            "tests/test_prism_confirm_attempts.py::test_limit_one_valid_first_answer",
+            "tests/test_prism_confirm_attempts.py::test_unlimited_by_default",
+            "tests/test_prism_confirm_attempts.py::test_valid_answer_within_limit[2]",
+            "tests/test_prism_confirm_attempts.py::test_valid_answer_within_limit[3]"
           ]
         },
         "pass_to_pass": {
@@ -172,20 +132,20 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\nop",
-      "evidence_dir": "artifacts/evidence/group-aliases/nop"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\nop",
+      "evidence_dir": "artifacts/evidence/confirm-attempts/nop"
     }
   },
   "oracle": {
     "status": "passed",
     "reward": 1.0,
     "expected_reward": 1.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-group-aliases -a oracle -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\oracle --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-confirm-attempts -a oracle -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\oracle --no-delete -y",
     "detail": {
-      "duration_s": 36.9,
+      "duration_s": 54.2,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\oracle\\2026-12-06__20-00-52\\click-group-aliases__SvBoE6U\\result.json",
-        "trial_name": "click-group-aliases__SvBoE6U",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\oracle\\2026-12-08__15-29-58\\click-confirm-attempts__dfqgsPZ\\result.json",
+        "trial_name": "click-confirm-attempts__dfqgsPZ",
         "exception": null,
         "rewards": {
           "reward": 1.0
@@ -194,8 +154,8 @@
       "grading": {
         "reward": 1.0,
         "fail_to_pass": {
-          "total": 9,
-          "passed": 9,
+          "total": 11,
+          "passed": 11,
           "failing": []
         },
         "pass_to_pass": {
@@ -204,8 +164,8 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\group-aliases\\oracle",
-      "evidence_dir": "artifacts/evidence/group-aliases/oracle"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\confirm-attempts\\oracle",
+      "evidence_dir": "artifacts/evidence/confirm-attempts/oracle"
     }
   },
   "regression": {
@@ -216,417 +176,221 @@
   },
   "mutation": {
     "status": "passed",
-    "killed": 29,
-    "total": 29,
+    "killed": 15,
+    "total": 15,
     "score": 1.0,
     "threshold": 0.8,
     "surviving": [],
     "mutants": [
       {
         "id": "M01",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/core.py",
-        "line": 1830,
-        "code": "alias_names = list(aliases or ())",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.07s"
-      },
-      {
-        "id": "M02",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `not alias` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1832,
-        "code": "if not alias:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.05s"
-      },
-      {
-        "id": "M03",
         "operator": "negate_condition",
-        "description": "Negate a condition: `not alias` -> `not (not alias)` (condition)",
-        "file": "src/click/core.py",
-        "line": 1832,
-        "code": "if not alias:",
+        "description": "Negate a condition: `attempts is not None and attempts < 1` -> `not (attempts is not None and attempts < 1)` (condition)",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.10s"
-      },
-      {
-        "id": "M04",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise ValueError(\"Command aliases must not be empty.\")` -> `pass` (validation)",
-        "file": "src/click/core.py",
-        "line": 1833,
-        "code": "raise ValueError(\"Command aliases must not be empty.\")",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.12s"
-      },
-      {
-        "id": "M05",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `alias == name` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1834,
-        "code": "if alias == name:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.04s"
-      },
-      {
-        "id": "M06",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `alias == name` -> `not (alias == name)` (condition)",
-        "file": "src/click/core.py",
-        "line": 1834,
-        "code": "if alias == name:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.07s"
-      },
-      {
-        "id": "M07",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `==` -> `!=` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1834,
-        "code": "if alias == name:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.06s"
-      },
-      {
-        "id": "M08",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise ValueError(f\"Alias {alias!r} is the same as the comman` -> `pass` (validation)",
-        "file": "src/click/core.py",
-        "line": 1835,
-        "code": "raise ValueError(f\"Alias {alias!r} is the same as the command name.\")",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.03s"
-      },
-      {
-        "id": "M09",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `alias in self.commands or alias in self.aliases` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1836,
-        "code": "if alias in self.commands or alias in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.03s"
-      },
-      {
-        "id": "M10",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `alias in self.commands or alias in self.aliases` -> `not (alias in self.commands or alias in self.aliases)` (condition)",
-        "file": "src/click/core.py",
-        "line": 1836,
-        "code": "if alias in self.commands or alias in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.08s"
-      },
-      {
-        "id": "M11",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1836,
-        "code": "if alias in self.commands or alias in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.07s"
-      },
-      {
-        "id": "M12",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/core.py",
-        "line": 1836,
-        "code": "if alias in self.commands or alias in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.04s"
-      },
-      {
-        "id": "M13",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1836,
-        "code": "if alias in self.commands or alias in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.22s"
-      },
-      {
-        "id": "M14",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise ValueError(\n                    f\"Alias {alias!r} conf` -> `pass` (validation)",
-        "file": "src/click/core.py",
-        "line": 1837,
-        "code": "raise ValueError(",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.14s"
-      },
-      {
-        "id": "M15",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `len(set(alias_names)) != len(alias_names)` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1840,
-        "code": "if len(set(alias_names)) != len(alias_names):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac6_conflicts_raise_value_error"
-        ],
-        "summary": "1 failed, 5 passed in 0.04s"
-      },
-      {
-        "id": "M16",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `len(set(alias_names)) != len(alias_names)` -> `not (len(set(alias_names)) != len(alias_names))` (condition)",
-        "file": "src/click/core.py",
-        "line": 1840,
-        "code": "if len(set(alias_names)) != len(alias_names):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.23s"
-      },
-      {
-        "id": "M17",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `!=` -> `==` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1840,
-        "code": "if len(set(alias_names)) != len(alias_names):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.07s"
-      },
-      {
-        "id": "M18",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `self.aliases[alias] = name` -> `pass` (assignment)",
-        "file": "src/click/core.py",
-        "line": 1846,
-        "code": "self.aliases[alias] = name",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.05s"
-      },
-      {
-        "id": "M19",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `self.add_command(cmd, aliases=aliases)` -> `pass` (call)",
-        "file": "src/click/core.py",
-        "line": 1890,
-        "code": "self.add_command(cmd, aliases=aliases)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.03s"
-      },
-      {
-        "id": "M20",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `self.add_command(cmd, aliases=aliases)` -> `pass` (call)",
-        "file": "src/click/core.py",
-        "line": 1943,
-        "code": "self.add_command(cmd, aliases=aliases)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac7_groups_and_add_command_support_aliases"
-        ],
-        "summary": "1 failed, 6 passed in 0.04s"
-      },
-      {
-        "id": "M21",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `cmd is None and cmd_name in self.aliases` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 2002,
-        "code": "if cmd is None and cmd_name in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.03s"
-      },
-      {
-        "id": "M22",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `cmd is None and cmd_name in self.aliases` -> `not (cmd is None and cmd_name in self.aliases)` (condition)",
-        "file": "src/click/core.py",
-        "line": 2002,
-        "code": "if cmd is None and cmd_name in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
         ],
         "summary": "1 failed in 0.04s"
       },
       {
-        "id": "M23",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
-        "file": "src/click/core.py",
-        "line": 2002,
-        "code": "if cmd is None and cmd_name in self.aliases:",
+        "id": "M02",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `attempts is not None and attempts < 1` -> `False` (branch)",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
+          "tests/test_prism_confirm_attempts.py::test_limit_below_one[0]"
         ],
-        "summary": "1 failed in 0.03s"
+        "summary": "1 failed, 1 passed in 0.04s"
       },
       {
-        "id": "M24",
-        "operator": "boolop",
-        "description": "Swap and/or: `and` -> `or` (boolean operator)",
-        "file": "src/click/core.py",
-        "line": 2002,
-        "code": "if cmd is None and cmd_name in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac2_get_command_resolves_alias"
-        ],
-        "summary": "1 failed, 1 passed in 0.05s"
-      },
-      {
-        "id": "M25",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `in` -> `not in` (comparison)",
-        "file": "src/click/core.py",
-        "line": 2002,
-        "code": "if cmd is None and cmd_name in self.aliases:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.03s"
-      },
-      {
-        "id": "M26",
-        "operator": "return_none",
-        "description": "Make a function return None: `return cmd` -> `return None` (return value)",
-        "file": "src/click/core.py",
-        "line": 2004,
-        "code": "return cmd",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac1_alias_invokes_command"
-        ],
-        "summary": "1 failed in 0.03s"
-      },
-      {
-        "id": "M27",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `==` -> `!=` (comparison)",
-        "file": "src/click/core.py",
-        "line": 2043,
-        "code": "aliases = [a for a, target in self.aliases.items() if target == subcommand]",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac4_help_shows_aliases_next_to_name"
-        ],
-        "summary": "1 failed, 3 passed in 0.07s"
-      },
-      {
-        "id": "M28",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `aliases` -> `not (aliases)` (condition)",
-        "file": "src/click/core.py",
-        "line": 2044,
-        "code": "label = f\"{subcommand} ({', '.join(aliases)})\" if aliases else subcommand",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac4_help_shows_aliases_next_to_name"
-        ],
-        "summary": "1 failed, 3 passed in 0.03s"
-      },
-      {
-        "id": "M29",
+        "id": "M03",
         "operator": "compare",
         "description": "Swap a comparison operator: `is not` -> `is` (comparison)",
-        "file": "src/click/core.py",
-        "line": 2157,
-        "code": "if cmd is not None and cmd_name not in self.commands:",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_group_aliases.py::test_ac5_canonical_name_reported"
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
         ],
-        "summary": "1 failed, 4 passed in 0.03s"
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M04",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M05",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `<` -> `<=` (comparison)",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]"
+        ],
+        "summary": "1 failed, 3 passed in 0.04s"
+      },
+      {
+        "id": "M06",
+        "operator": "constant",
+        "description": "Change a constant / default: `1` -> `2` (number)",
+        "file": "src/click/termui.py",
+        "line": 322,
+        "code": "if attempts is not None and attempts < 1:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]"
+        ],
+        "summary": "1 failed, 3 passed in 0.04s"
+      },
+      {
+        "id": "M07",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise ValueError(\"attempts must be at least 1.\")` -> `pass` (validation)",
+        "file": "src/click/termui.py",
+        "line": 323,
+        "code": "raise ValueError(\"attempts must be at least 1.\")",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_limit_below_one[0]"
+        ],
+        "summary": "1 failed, 1 passed in 0.04s"
+      },
+      {
+        "id": "M08",
+        "operator": "constant",
+        "description": "Change a constant / default: `0` -> `1` (number)",
+        "file": "src/click/termui.py",
+        "line": 325,
+        "code": "rejected = 0",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[2]"
+        ],
+        "summary": "1 failed, 4 passed in 0.04s"
+      },
+      {
+        "id": "M09",
+        "operator": "constant",
+        "description": "Change a constant / default: `1` -> `2` (number)",
+        "file": "src/click/termui.py",
+        "line": 346,
+        "code": "rejected += 1",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[2]"
+        ],
+        "summary": "1 failed, 4 passed in 0.04s"
+      },
+      {
+        "id": "M10",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `attempts is not None and rejected >= attempts` -> `not (attempts is not None and rejected >= attempts)` (condition)",
+        "file": "src/click/termui.py",
+        "line": 348,
+        "code": "if attempts is not None and rejected >= attempts:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M11",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `attempts is not None and rejected >= attempts` -> `False` (branch)",
+        "file": "src/click/termui.py",
+        "line": 348,
+        "code": "if attempts is not None and rejected >= attempts:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]"
+        ],
+        "summary": "1 failed, 3 passed in 0.04s"
+      },
+      {
+        "id": "M12",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is not` -> `is` (comparison)",
+        "file": "src/click/termui.py",
+        "line": 348,
+        "code": "if attempts is not None and rejected >= attempts:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
+        ],
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M13",
+        "operator": "boolop",
+        "description": "Swap and/or: `and` -> `or` (boolean operator)",
+        "file": "src/click/termui.py",
+        "line": 348,
+        "code": "if attempts is not None and rejected >= attempts:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_unlimited_by_default"
+        ],
+        "summary": "1 failed in 0.04s"
+      },
+      {
+        "id": "M14",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `>=` -> `>` (comparison)",
+        "file": "src/click/termui.py",
+        "line": 348,
+        "code": "if attempts is not None and rejected >= attempts:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]"
+        ],
+        "summary": "1 failed, 3 passed in 0.05s"
+      },
+      {
+        "id": "M15",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise Abort()` -> `pass` (validation)",
+        "file": "src/click/termui.py",
+        "line": 349,
+        "code": "raise Abort()",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_confirm_attempts.py::test_abort_on_nth_invalid[1]"
+        ],
+        "summary": "1 failed, 3 passed in 0.05s"
       }
     ]
   },
@@ -636,53 +400,49 @@
     "comparisons": []
   },
   "feature_tests": {
-    "fail_to_pass": 9,
+    "fail_to_pass": 11,
     "pass_to_pass": 2434,
     "criteria_coverage": {
       "AC-1": [
-        "test_ac1_alias_invokes_command"
+        "test_unlimited_by_default"
       ],
       "AC-2": [
-        "test_ac2_get_command_resolves_alias"
+        "test_limit_below_one"
       ],
       "AC-3": [
-        "test_ac3_list_commands_excludes_aliases"
+        "test_abort_on_nth_invalid"
       ],
       "AC-4": [
-        "test_ac4_help_shows_aliases_next_to_name"
+        "test_valid_answer_within_limit",
+        "test_limit_one_valid_first_answer"
       ],
       "AC-5": [
-        "test_ac5_canonical_name_reported"
-      ],
-      "AC-6": [
-        "test_ac6_conflicts_raise_value_error"
-      ],
-      "AC-7": [
-        "test_ac7_groups_and_add_command_support_aliases"
+        "test_default_and_abort_flag",
+        "test_empty_answer_without_default_counts"
       ]
     }
   },
   "artifacts": {
-    "task_dir": "artifacts/tasks/click-group-aliases",
+    "task_dir": "artifacts/tasks/click-confirm-attempts",
     "package_file_digests": {
       "environment/Dockerfile": "123ac2d1327278beccc3512152eb6bc22624a1cd076c7248aa9b37a511ad66a2",
-      "instruction.md": "9ed8559dfb50f69a7939ae96624578a644a3bdd2836768fa3cf59d9d13039896",
-      "solution/solve.sh": "f9f934435a2c69cbb65c21b6e1fc07eb6d8839d58a919a7fd931879007bcc6e2",
-      "task.toml": "9148f057b8a1518efc93d143282203984a13da0889f955f30c6e247de9f8caed",
-      "tests/fail_to_pass.json": "5b8630b6c9d61f3a20dea0f34086930e693539e5bd112411a9b696a81001e7f5",
+      "instruction.md": "4e0d1befd4a91764c7b44c8da6f11520f7f671a4c97d3a79a0d37e8ce06f3d82",
+      "solution/solve.sh": "90b9e2c62d65964b6a89455aed0fb8988bd2e5dbf1bd3b64d27038d35ecf6ab5",
+      "task.toml": "25f244cb7a061899468b17005919df09a1072e0561d0d6a7c22594199bfc7f0a",
+      "tests/fail_to_pass.json": "03c630cde3946c018ebd81e5f7eb50c9d81c3917f20ddf5a02e13cbf604061d5",
       "tests/pass_to_pass.json": "24c6780c755a9c097d8fe4ccf825e965e50349fc0a06c0f0cddb44103d89fc88",
-      "tests/test.sh": "27c2040b5399b77e28713a6a419d8e44945241029389bd3d6c441f2389f28ea4",
-      "tests/test_prism_group_aliases.py": "706d84671a3fd0405809f9c055bb0be729026cf3497d866a7bcfbf55c62010dd"
+      "tests/test.sh": "1d081b2943373d8fe7cf369bb72dd3087d272081d6f649be91959fe5a92f21ae",
+      "tests/test_prism_confirm_attempts.py": "d6dfced071d68e1e83613ebda2f36d94184a6a48498bb9f4b3a037a527ceee53"
     }
   },
   "integrity": {
-    "patch_sha256": "aed25305e023edc6d895fe8b6ab0add5cba740dd1e8c313d1b756df329a8d21b",
+    "patch_sha256": "a36e6d709c5cd20968e225597e4f7b2f0056618175578fc4f1ceec38e166f8f8",
     "note": "Digests bind this certificate to the exact package files that were validated."
   },
   "overall_status": "certified",
   "failure_reasons": [],
   "integrity_digest": {
     "algorithm": "sha256-canonical-json",
-    "value": "6658232d6e7b280892fbc101e41c4c9c47eb7ce0072728cbf8b770dae2c8b9b4"
+    "value": "fb6b69b03120ebe90860a1deb817be1373acccc7c4b0b3936770921b25f9f41a"
   }
 }

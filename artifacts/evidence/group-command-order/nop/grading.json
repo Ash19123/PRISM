@@ -1,0 +1,22 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 8,
+    "passed": 0,
+    "failing": [
+      "tests/test_prism_group_command_order.py::test_alphabetical_without_names",
+      "tests/test_prism_group_command_order.py::test_help_follows_order",
+      "tests/test_prism_group_command_order.py::test_named_first_then_alphabetical",
+      "tests/test_prism_group_command_order.py::test_repeated_name_rejected",
+      "tests/test_prism_group_command_order.py::test_shell_completion_follows_order",
+      "tests/test_prism_group_command_order.py::test_stored_as_tuple",
+      "tests/test_prism_group_command_order.py::test_string_rejected",
+      "tests/test_prism_group_command_order.py::test_unknown_ignored_then_picked_up"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "passed": 2434,
+    "failing": []
+  }
+}

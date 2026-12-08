@@ -1,0 +1,13 @@
+[
+  "tests/test_prism_command_examples.py::test_default_empty",
+  "tests/test_prism_command_examples.py::test_empty_description_allowed",
+  "tests/test_prism_command_examples.py::test_invalid_entries[bad0]",
+  "tests/test_prism_command_examples.py::test_invalid_entries[bad1]",
+  "tests/test_prism_command_examples.py::test_invalid_entries[bad2]",
+  "tests/test_prism_command_examples.py::test_position_after_commands_for_group",
+  "tests/test_prism_command_examples.py::test_position_between_options_and_epilog",
+  "tests/test_prism_command_examples.py::test_section_lists_entries_in_order",
+  "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples",
+  "tests/test_prism_command_examples.py::test_unchanged_without_entries[extra0]",
+  "tests/test_prism_command_examples.py::test_unchanged_without_entries[extra1]"
+]

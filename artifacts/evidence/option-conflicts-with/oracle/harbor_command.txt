@@ -1,1 +1,0 @@
-<PRISM_ROOT>\.venv\Scripts\harbor.exe run -p <PRISM_ROOT>\artifacts\tasks\click-option-conflicts-with -a oracle -k 1 -o <PRISM_ROOT>\artifacts\harbor-jobs\option-conflicts-with\oracle --no-delete -y

@@ -1,41 +1,34 @@
 {
   "schema_version": "prism.proof-certificate/v1",
   "task_id": "PRISM-002",
-  "task_name": "prism/click-option-help-groups",
+  "task_name": "prism/click-path-constraints",
   "repository": "pallets/click",
   "repository_url": "https://github.com/pallets/click",
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "base_ref": "8.5.1",
   "license": "BSD-3-Clause",
-  "generated_at": "2026-12-06T14:35:05+00:00",
+  "generated_at": "2026-12-08T10:04:35+00:00",
   "harbor_version": "0.25.0",
   "provenance": {
     "status": "passed",
     "files": [
       {
-        "path": "src/click/core.py",
+        "path": "src/click/types.py",
         "exists_at_baseline": true
       }
     ],
     "symbols": [
       {
-        "id": "click.core.Option",
-        "path": "src/click/core.py",
-        "line": 2891,
+        "id": "click.types.Path",
+        "path": "src/click/types.py",
+        "line": 1059,
         "kind": "class",
         "found": true
       },
       {
-        "id": "click.core.Option.__init__",
-        "path": "src/click/core.py",
-        "line": 2983,
-        "kind": "method",
-        "found": true
-      },
-      {
-        "id": "click.core.Command.format_options",
-        "path": "src/click/core.py",
-        "line": 1296,
+        "id": "click.types.Path.__init__",
+        "path": "src/click/types.py",
+        "line": 1107,
         "kind": "method",
         "found": true
       }
@@ -49,10 +42,10 @@
     },
     "patch": {
       "files": [
-        "src/click/core.py"
+        "src/click/types.py"
       ],
-      "additions": 27,
-      "deletions": 2,
+      "additions": 28,
+      "deletions": 0,
       "problems": []
     }
   },
@@ -61,45 +54,45 @@
     "evidence": [
       "static overlap analysis: 0 existing public API units state the capability, 0 API collisions",
       "docs paragraphs mentioning the concept (informational): 0",
-      "nearest existing APIs: click.formatting.HelpFormatter.section (0.332), click.core.Group.group (0.286), click.core.Command.get_help_option (0.246)",
-      "behavioural check: 8/8 feature tests FAIL on the untouched baseline"
+      "nearest existing APIs: click.types.Path.convert (0.37), click.types.PathInfoDict (0.185), click.types.convert_type (0.167)",
+      "behavioural check: 11/11 feature tests FAIL on the untouched baseline"
     ],
     "details": {
-      "candidate_description": "Allow an option to declare a `help_group`, rendering it in a separate titled section of the help page.",
+      "candidate_description": "Let `click.Path` carry its own list of constraints that run on the converted value.",
       "existing_apis": [
         {
-          "symbol": "click.formatting.HelpFormatter.section",
-          "path": "src/click/formatting.py",
-          "line": 274,
-          "score": 0.332,
-          "summary": "Helpful context manager that writes a paragraph, a heading, and the indents."
-        },
-        {
-          "symbol": "click.core.Group.group",
-          "path": "src/click/core.py",
-          "line": 1863,
-          "score": 0.286,
+          "symbol": "click.types.Path.convert",
+          "path": "src/click/types.py",
+          "line": 1161,
+          "score": 0.37,
           "summary": ""
         },
         {
-          "symbol": "click.core.Command.get_help_option",
-          "path": "src/click/core.py",
-          "line": 1193,
-          "score": 0.246,
-          "summary": "Returns the help option object."
+          "symbol": "click.types.PathInfoDict",
+          "path": "src/click/types.py",
+          "line": 1050,
+          "score": 0.185,
+          "summary": ""
         },
         {
-          "symbol": "click.core.Context.get_help",
-          "path": "src/click/core.py",
-          "line": 839,
-          "score": 0.229,
-          "summary": "Helper method to get formatted help page for the current context and command."
+          "symbol": "click.types.convert_type",
+          "path": "src/click/types.py",
+          "line": 1347,
+          "score": 0.167,
+          "summary": ""
         },
         {
-          "symbol": "click.decorators.group",
-          "path": "src/click/decorators.py",
-          "line": 263,
-          "score": 0.209,
+          "symbol": "click.types.File.convert",
+          "path": "src/click/types.py",
+          "line": 984,
+          "score": 0.163,
+          "summary": ""
+        },
+        {
+          "symbol": "click.types.Tuple.convert",
+          "path": "src/click/types.py",
+          "line": 1289,
+          "score": 0.148,
           "summary": ""
         }
       ],
@@ -110,12 +103,12 @@
     "status": "passed",
     "reward": 0.0,
     "expected_reward": 0.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-option-help-groups -a nop -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\nop --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-path-constraints -a nop -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\nop --no-delete -y",
     "detail": {
-      "duration_s": 39.7,
+      "duration_s": 61.0,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\nop\\2026-12-06__19-59-00\\click-option-help-groups__tb2BbKR\\result.json",
-        "trial_name": "click-option-help-groups__tb2BbKR",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\nop\\2026-12-08__15-26-15\\click-path-constraints__ZYGoKsP\\result.json",
+        "trial_name": "click-path-constraints__ZYGoKsP",
         "exception": null,
         "rewards": {
           "reward": 0.0
@@ -124,17 +117,20 @@
       "grading": {
         "reward": 0.0,
         "fail_to_pass": {
-          "total": 8,
+          "total": 11,
           "passed": 0,
           "failing": [
-            "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section",
-            "tests/test_prism_option_help_groups.py::test_ac2_ungrouped_options_stay_in_options_with_help",
-            "tests/test_prism_option_help_groups.py::test_ac3_section_order_follows_declaration_order",
-            "tests/test_prism_option_help_groups.py::test_ac4_hidden_options_are_omitted_and_empty_sections_dropped",
-            "tests/test_prism_option_help_groups.py::test_ac5_only_help_group_options_no_empty_options_section",
-            "tests/test_prism_option_help_groups.py::test_ac6_help_group_validation_and_attribute",
-            "tests/test_prism_option_help_groups.py::test_group_titles_are_case_sensitive_distinct_sections",
-            "tests/test_prism_option_help_groups.py::test_grouping_does_not_change_parsing"
+            "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value",
+            "tests/test_prism_path_constraints.py::test_default_is_empty",
+            "tests/test_prism_path_constraints.py::test_direct_call_with_none",
+            "tests/test_prism_path_constraints.py::test_empty_string_is_still_a_failure",
+            "tests/test_prism_path_constraints.py::test_first_message_wins",
+            "tests/test_prism_path_constraints.py::test_iterable_stored_as_tuple",
+            "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad0]",
+            "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad1]",
+            "tests/test_prism_path_constraints.py::test_not_called_when_conversion_fails",
+            "tests/test_prism_path_constraints.py::test_not_called_without_value",
+            "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
           ]
         },
         "pass_to_pass": {
@@ -143,20 +139,20 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\nop",
-      "evidence_dir": "artifacts/evidence/option-help-groups/nop"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\nop",
+      "evidence_dir": "artifacts/evidence/path-constraints/nop"
     }
   },
   "oracle": {
     "status": "passed",
     "reward": 1.0,
     "expected_reward": 1.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-option-help-groups -a oracle -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\oracle --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-path-constraints -a oracle -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\oracle --no-delete -y",
     "detail": {
-      "duration_s": 35.4,
+      "duration_s": 56.9,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\oracle\\2026-12-06__20-01-29\\click-option-help-groups__EQNzDSN\\result.json",
-        "trial_name": "click-option-help-groups__EQNzDSN",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\oracle\\2026-12-08__15-30-53\\click-path-constraints__x7j5JFb\\result.json",
+        "trial_name": "click-path-constraints__x7j5JFb",
         "exception": null,
         "rewards": {
           "reward": 1.0
@@ -165,8 +161,8 @@
       "grading": {
         "reward": 1.0,
         "fail_to_pass": {
-          "total": 8,
-          "passed": 8,
+          "total": 11,
+          "passed": 11,
           "failing": []
         },
         "pass_to_pass": {
@@ -175,8 +171,8 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\option-help-groups\\oracle",
-      "evidence_dir": "artifacts/evidence/option-help-groups/oracle"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\path-constraints\\oracle",
+      "evidence_dir": "artifacts/evidence/path-constraints/oracle"
     }
   },
   "regression": {
@@ -187,8 +183,8 @@
   },
   "mutation": {
     "status": "passed",
-    "killed": 15,
-    "total": 15,
+    "killed": 14,
+    "total": 14,
     "score": 1.0,
     "threshold": 0.8,
     "surviving": [],
@@ -196,281 +192,269 @@
       {
         "id": "M01",
         "operator": "negate_condition",
-        "description": "Negate a condition: `rv is None or isinstance(param, Argument)` -> `not (rv is None or isinstance(param, Argument))` (condition)",
-        "file": "src/click/core.py",
-        "line": 1306,
-        "code": "if rv is None or isinstance(param, Argument):",
+        "description": "Negate a condition: `callable(constraints)` -> `not (callable(constraints))` (condition)",
+        "file": "src/click/types.py",
+        "line": 1120,
+        "code": "if callable(constraints):",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
+          "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
         ],
-        "summary": "1 failed in 0.02s"
+        "summary": "1 failed in 0.06s"
       },
       {
         "id": "M02",
         "operator": "branch_removed",
-        "description": "Disable a conditional branch: `rv is None or isinstance(param, Argument)` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1306,
-        "code": "if rv is None or isinstance(param, Argument):",
+        "description": "Disable a conditional branch: `callable(constraints)` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 1120,
+        "code": "if callable(constraints):",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac4_hidden_options_are_omitted_and_empty_sections_dropped"
+          "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
         ],
-        "summary": "1 failed, 3 passed in 0.03s"
+        "summary": "1 failed in 0.06s"
       },
       {
         "id": "M03",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1306,
-        "code": "if rv is None or isinstance(param, Argument):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.02s"
-      },
-      {
-        "id": "M04",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/core.py",
-        "line": 1306,
-        "code": "if rv is None or isinstance(param, Argument):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac4_hidden_options_are_omitted_and_empty_sections_dropped"
-        ],
-        "summary": "1 failed, 3 passed in 0.03s"
-      },
-      {
-        "id": "M05",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `group is None` -> `not (group is None)` (condition)",
-        "file": "src/click/core.py",
-        "line": 1309,
-        "code": "if group is None:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.02s"
-      },
-      {
-        "id": "M06",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `group is None` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 1309,
-        "code": "if group is None:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac2_ungrouped_options_stay_in_options_with_help"
-        ],
-        "summary": "1 failed, 1 passed in 0.03s"
-      },
-      {
-        "id": "M07",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
-        "file": "src/click/core.py",
-        "line": 1309,
-        "code": "if group is None:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.02s"
-      },
-      {
-        "id": "M08",
         "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `grouped.setdefault(group, []).append(rv)` -> `pass` (call)",
-        "file": "src/click/core.py",
-        "line": 1312,
-        "code": "grouped.setdefault(group, []).append(rv)",
+        "description": "Remove a state/API interaction statement: `self.constraints = tuple(constraints)` -> `pass` (assignment)",
+        "file": "src/click/types.py",
+        "line": 1123,
+        "code": "self.constraints = tuple(constraints)",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.03s"
-      },
-      {
-        "id": "M09",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `formatter.write_dl(records)` -> `pass` (call)",
-        "file": "src/click/core.py",
-        "line": 1320,
-        "code": "formatter.write_dl(records)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.02s"
-      },
-      {
-        "id": "M10",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `help_group is not None and not help_group.strip()` -> `not (help_group is not None and not help_group.strip())` (condition)",
-        "file": "src/click/core.py",
-        "line": 3025,
-        "code": "if help_group is not None and not help_group.strip():",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
+          "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
         ],
         "summary": "1 failed in 0.05s"
       },
       {
-        "id": "M11",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `help_group is not None and not help_group.strip()` -> `False` (branch)",
-        "file": "src/click/core.py",
-        "line": 3025,
-        "code": "if help_group is not None and not help_group.strip():",
+        "id": "M04",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `not callable(check)` -> `not (not callable(check))` (condition)",
+        "file": "src/click/types.py",
+        "line": 1126,
+        "code": "if not callable(check):",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac6_help_group_validation_and_attribute"
+          "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
         ],
-        "summary": "1 failed, 5 passed in 0.03s"
+        "summary": "1 failed in 0.05s"
+      },
+      {
+        "id": "M05",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `not callable(check)` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 1126,
+        "code": "if not callable(check):",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad0]"
+        ],
+        "summary": "1 failed, 3 passed in 0.04s"
+      },
+      {
+        "id": "M06",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise TypeError(f\"constraints must be callable, got {check!r` -> `pass` (validation)",
+        "file": "src/click/types.py",
+        "line": 1127,
+        "code": "raise TypeError(f\"constraints must be callable, got {check!r}.\")",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad0]"
+        ],
+        "summary": "1 failed, 3 passed in 0.04s"
+      },
+      {
+        "id": "M07",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `result is None` -> `not (result is None)` (condition)",
+        "file": "src/click/types.py",
+        "line": 1270,
+        "code": "if result is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value"
+        ],
+        "summary": "1 failed, 5 passed in 0.05s"
+      },
+      {
+        "id": "M08",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `result is None` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 1270,
+        "code": "if result is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_direct_call_with_none"
+        ],
+        "summary": "1 failed, 9 passed in 0.05s"
+      },
+      {
+        "id": "M09",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
+        "file": "src/click/types.py",
+        "line": 1270,
+        "code": "if result is None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value"
+        ],
+        "summary": "1 failed, 5 passed in 0.05s"
+      },
+      {
+        "id": "M10",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `message is not None` -> `not (message is not None)` (condition)",
+        "file": "src/click/types.py",
+        "line": 1276,
+        "code": "if message is not None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value"
+        ],
+        "summary": "1 failed, 5 passed in 0.05s"
+      },
+      {
+        "id": "M11",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `message is not None` -> `False` (branch)",
+        "file": "src/click/types.py",
+        "line": 1276,
+        "code": "if message is not None:",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_path_constraints.py::test_first_message_wins"
+        ],
+        "summary": "1 failed, 6 passed in 0.06s"
       },
       {
         "id": "M12",
         "operator": "compare",
         "description": "Swap a comparison operator: `is not` -> `is` (comparison)",
-        "file": "src/click/core.py",
-        "line": 3025,
-        "code": "if help_group is not None and not help_group.strip():",
+        "file": "src/click/types.py",
+        "line": 1276,
+        "code": "if message is not None:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
+          "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value"
         ],
-        "summary": "1 failed in 0.05s"
+        "summary": "1 failed, 5 passed in 0.05s"
       },
       {
         "id": "M13",
-        "operator": "boolop",
-        "description": "Swap and/or: `and` -> `or` (boolean operator)",
-        "file": "src/click/core.py",
-        "line": 3025,
-        "code": "if help_group is not None and not help_group.strip():",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self.fail(message, param, ctx)` -> `pass` (call)",
+        "file": "src/click/types.py",
+        "line": 1277,
+        "code": "self.fail(message, param, ctx)",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
+          "tests/test_prism_path_constraints.py::test_first_message_wins"
         ],
-        "summary": "1 failed in 0.05s"
+        "summary": "1 failed, 6 passed in 0.05s"
       },
       {
         "id": "M14",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise ValueError(\"'help_group' must be a non-empty string.\")` -> `pass` (validation)",
-        "file": "src/click/core.py",
-        "line": 3026,
-        "code": "raise ValueError(\"'help_group' must be a non-empty string.\")",
+        "operator": "return_none",
+        "description": "Make a function return None: `return result` -> `return None` (return value)",
+        "file": "src/click/types.py",
+        "line": 1279,
+        "code": "return result",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac6_help_group_validation_and_attribute"
+          "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value"
         ],
-        "summary": "1 failed, 5 passed in 0.03s"
-      },
-      {
-        "id": "M15",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `self.help_group = help_group` -> `pass` (assignment)",
-        "file": "src/click/core.py",
-        "line": 3054,
-        "code": "self.help_group = help_group",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_option_help_groups.py::test_ac1_grouped_options_get_their_own_section"
-        ],
-        "summary": "1 failed in 0.02s"
+        "summary": "1 failed, 5 passed in 0.04s"
       }
     ]
   },
   "diversity": {
     "status": "passed",
     "evidence": [
-      "vs group-aliases: distinct (symbols 0.00, api 0.29, text 0.29, same category: False)"
+      "vs confirm-attempts: distinct (symbols 0.00, api 0.00, text 0.09, same category: False)"
     ],
     "comparisons": [
       {
-        "a": "group-aliases",
-        "b": "option-help-groups",
+        "a": "confirm-attempts",
+        "b": "path-constraints",
         "verdict": "distinct",
         "reasons": [],
         "same_category": false,
         "symbol_jaccard": 0.0,
-        "api_jaccard": 0.286,
-        "scenario_jaccard": 0.143,
-        "interaction_jaccard": 0.143,
-        "file_jaccard": 1.0,
-        "text_similarity": 0.289
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.071,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 0.0,
+        "text_similarity": 0.092
       }
     ]
   },
   "feature_tests": {
-    "fail_to_pass": 8,
+    "fail_to_pass": 11,
     "pass_to_pass": 2434,
     "criteria_coverage": {
       "AC-1": [
-        "test_ac1_grouped_options_get_their_own_section"
+        "test_single_callable_stored_as_tuple",
+        "test_iterable_stored_as_tuple",
+        "test_default_is_empty"
       ],
       "AC-2": [
-        "test_ac2_ungrouped_options_stay_in_options_with_help"
+        "test_non_callable_rejected"
       ],
       "AC-3": [
-        "test_ac3_section_order_follows_declaration_order"
+        "test_called_in_order_with_converted_value"
       ],
       "AC-4": [
-        "test_ac4_hidden_options_are_omitted_and_empty_sections_dropped"
+        "test_first_message_wins",
+        "test_empty_string_is_still_a_failure"
       ],
       "AC-5": [
-        "test_ac5_only_help_group_options_no_empty_options_section"
-      ],
-      "AC-6": [
-        "test_ac6_help_group_validation_and_attribute"
+        "test_not_called_without_value",
+        "test_direct_call_with_none",
+        "test_not_called_when_conversion_fails"
       ]
     }
   },
   "artifacts": {
-    "task_dir": "artifacts/tasks/click-option-help-groups",
+    "task_dir": "artifacts/tasks/click-path-constraints",
     "package_file_digests": {
       "environment/Dockerfile": "123ac2d1327278beccc3512152eb6bc22624a1cd076c7248aa9b37a511ad66a2",
-      "instruction.md": "28a71089bef86eac88f210ac3e09f0e5544046215441e2f48cbca3cb6f2aef81",
-      "solution/solve.sh": "90148f35c97cc3c7b575e7eaa4480b2b54f29c561d9b44faf4f4de876238d164",
-      "task.toml": "a7de08de811bed7726e29e24aec3fdffd528b05411a8b905e6332d1423086a15",
-      "tests/fail_to_pass.json": "1ca0ef40b0eabe58eec8fa38adfda78e06e3070ca8f0e183e0792d33e0c1a1a3",
+      "instruction.md": "cdf7636ca2f45ed0188b6522b37911e8c5324422ba7fd76e0e55e56d7eda3fee",
+      "solution/solve.sh": "9bb1c00798347c5362171e1f8fdc3cf3a4d4f3c3f2efd7df484084b468cdecb8",
+      "task.toml": "29290bdd722f3119f7165b0c71b4b47f6495b6ea26f5640bc8605ba75db20df1",
+      "tests/fail_to_pass.json": "fe1fa947843a1326330920d7a82edba7701aa29dfebd77154258ed7261b169fc",
       "tests/pass_to_pass.json": "24c6780c755a9c097d8fe4ccf825e965e50349fc0a06c0f0cddb44103d89fc88",
-      "tests/test.sh": "27c2040b5399b77e28713a6a419d8e44945241029389bd3d6c441f2389f28ea4",
-      "tests/test_prism_option_help_groups.py": "e58e521c32bf8dbc53080e456b4d0dfb65b99f94e4f33e93ce20b99c903ba271"
+      "tests/test.sh": "1d081b2943373d8fe7cf369bb72dd3087d272081d6f649be91959fe5a92f21ae",
+      "tests/test_prism_path_constraints.py": "a603c631ec1a1a3a6e378ae1f8bb7dfcaa8609b9087dc0f30219c13e2441e09f"
     }
   },
   "integrity": {
-    "patch_sha256": "3c3a9bd6b3dfd04d1162c7e5dfba517eb91e14a71abdc961792680f1fb78adbf",
+    "patch_sha256": "72dab87617e4fb696f2f5e209e07ec59853cae076269f0c6fc7a8e2ecfacd720",
     "note": "Digests bind this certificate to the exact package files that were validated."
   },
   "overall_status": "certified",
   "failure_reasons": [],
   "integrity_digest": {
     "algorithm": "sha256-canonical-json",
-    "value": "a1c73ec70e673d254109b5f643701affa19e4a30a4d27f6f039f0484be6794ec"
+    "value": "9d3b14597cf5fb84474510880d59dd745f55b4a99a9616b37d33f920d18d428c"
   }
 }

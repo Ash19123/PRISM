@@ -1,0 +1,13 @@
+[
+  "tests/test_prism_path_constraints.py::test_called_in_order_with_converted_value",
+  "tests/test_prism_path_constraints.py::test_default_is_empty",
+  "tests/test_prism_path_constraints.py::test_direct_call_with_none",
+  "tests/test_prism_path_constraints.py::test_empty_string_is_still_a_failure",
+  "tests/test_prism_path_constraints.py::test_first_message_wins",
+  "tests/test_prism_path_constraints.py::test_iterable_stored_as_tuple",
+  "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad0]",
+  "tests/test_prism_path_constraints.py::test_non_callable_rejected[bad1]",
+  "tests/test_prism_path_constraints.py::test_not_called_when_conversion_fails",
+  "tests/test_prism_path_constraints.py::test_not_called_without_value",
+  "tests/test_prism_path_constraints.py::test_single_callable_stored_as_tuple"
+]

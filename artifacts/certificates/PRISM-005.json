@@ -1,52 +1,41 @@
 {
   "schema_version": "prism.proof-certificate/v1",
   "task_id": "PRISM-005",
-  "task_name": "prism/click-config-file-option",
+  "task_name": "prism/click-command-examples",
   "repository": "pallets/click",
   "repository_url": "https://github.com/pallets/click",
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "base_ref": "8.5.1",
   "license": "BSD-3-Clause",
-  "generated_at": "2026-12-06T14:35:06+00:00",
+  "generated_at": "2026-12-08T10:04:36+00:00",
   "harbor_version": "0.25.0",
   "provenance": {
     "status": "passed",
     "files": [
       {
-        "path": "src/click/decorators.py",
-        "exists_at_baseline": true
-      },
-      {
-        "path": "src/click/__init__.py",
+        "path": "src/click/core.py",
         "exists_at_baseline": true
       }
     ],
     "symbols": [
       {
-        "id": "click.decorators.version_option",
-        "path": "src/click/decorators.py",
-        "line": 421,
-        "kind": "function",
-        "found": true
-      },
-      {
-        "id": "click.decorators.help_option",
-        "path": "src/click/decorators.py",
-        "line": 601,
-        "kind": "function",
-        "found": true
-      },
-      {
-        "id": "click.core.Context.default_map",
+        "id": "click.core.Command",
         "path": "src/click/core.py",
-        "line": 213,
-        "kind": "attribute",
+        "line": 960,
+        "kind": "class",
         "found": true
       },
       {
-        "id": "click.core.Context.lookup_default",
+        "id": "click.core.Command.__init__",
         "path": "src/click/core.py",
-        "line": 780,
+        "line": 1036,
+        "kind": "method",
+        "found": true
+      },
+      {
+        "id": "click.core.Command.format_help",
+        "path": "src/click/core.py",
+        "line": 1259,
         "kind": "method",
         "found": true
       }
@@ -60,10 +49,9 @@
     },
     "patch": {
       "files": [
-        "src/click/__init__.py",
-        "src/click/decorators.py"
+        "src/click/core.py"
       ],
-      "additions": 93,
+      "additions": 17,
       "deletions": 0,
       "problems": []
     }
@@ -73,46 +61,46 @@
     "evidence": [
       "static overlap analysis: 0 existing public API units state the capability, 0 API collisions",
       "docs paragraphs mentioning the concept (informational): 0",
-      "nearest existing APIs: click.types.File.__init__ (0.203), click.decorators.help_option (0.2), click.core.Context.lookup_default (0.194)",
-      "behavioural check: 13/13 feature tests FAIL on the untouched baseline"
+      "nearest existing APIs: click.formatting.HelpFormatter.section (0.254), click.core.Command.get_help_option (0.137), click.types.OptionHelpExtra (0.115)",
+      "behavioural check: 11/11 feature tests FAIL on the untouched baseline"
     ],
     "details": {
-      "candidate_description": "Add a pre-configured eager `--config FILE` option decorator that merges a configuration file into `Context.default_map`.",
+      "candidate_description": "Let a command declare `examples` entries that render as their own aligned help section.",
       "existing_apis": [
         {
-          "symbol": "click.types.File.__init__",
-          "path": "src/click/types.py",
-          "line": 954,
-          "score": 0.203,
-          "summary": ""
+          "symbol": "click.formatting.HelpFormatter.section",
+          "path": "src/click/formatting.py",
+          "line": 274,
+          "score": 0.254,
+          "summary": "Helpful context manager that writes a paragraph, a heading, and the indents."
         },
         {
-          "symbol": "click.decorators.help_option",
-          "path": "src/click/decorators.py",
-          "line": 601,
-          "score": 0.2,
-          "summary": "Pre-configured ``--help`` option which immediately prints the help page and exits the program."
-        },
-        {
-          "symbol": "click.core.Context.lookup_default",
+          "symbol": "click.core.Command.get_help_option",
           "path": "src/click/core.py",
-          "line": 789,
-          "score": 0.194,
-          "summary": "Get the default for a parameter from :attr:`default_map`."
+          "line": 1193,
+          "score": 0.137,
+          "summary": "Returns the help option object."
         },
         {
-          "symbol": "click.exceptions.FileError.__init__",
-          "path": "src/click/exceptions.py",
-          "line": 348,
-          "score": 0.158,
+          "symbol": "click.types.OptionHelpExtra",
+          "path": "src/click/types.py",
+          "line": 1433,
+          "score": 0.115,
           "summary": ""
         },
         {
-          "symbol": "click.exceptions.FileError",
-          "path": "src/click/exceptions.py",
-          "line": 342,
-          "score": 0.158,
-          "summary": "Raised if a file cannot be opened."
+          "symbol": "click.core.Argument.get_help_record",
+          "path": "src/click/core.py",
+          "line": 3782,
+          "score": 0.108,
+          "summary": "Returns the argument's help row: its metavar and its help text."
+        },
+        {
+          "symbol": "click.core.Option.get_help_extra",
+          "path": "src/click/core.py",
+          "line": 3423,
+          "score": 0.104,
+          "summary": ""
         }
       ],
       "reasons": []
@@ -122,12 +110,12 @@
     "status": "passed",
     "reward": 0.0,
     "expected_reward": 0.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-config-file-option -a nop -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\nop --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-command-examples -a nop -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\nop --no-delete -y",
     "detail": {
-      "duration_s": 36.2,
+      "duration_s": 58.5,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\nop\\2026-12-06__20-03-52\\click-config-file-option__GXw4VCV\\result.json",
-        "trial_name": "click-config-file-option__GXw4VCV",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\nop\\2026-12-08__15-29-00\\click-command-examples__vZCpZs8\\result.json",
+        "trial_name": "click-command-examples__vZCpZs8",
         "exception": null,
         "rewards": {
           "reward": 0.0
@@ -136,22 +124,20 @@
       "grading": {
         "reward": 0.0,
         "fail_to_pass": {
-          "total": 13,
+          "total": 11,
           "passed": 0,
           "failing": [
-            "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults",
-            "tests/test_prism_config_file_option.py::test_ac2_precedence_cli_then_env_then_file_then_default",
-            "tests/test_prism_config_file_option.py::test_ac2b_option_position_does_not_matter",
-            "tests/test_prism_config_file_option.py::test_ac2c_config_is_loaded_before_other_options_are_processed",
-            "tests/test_prism_config_file_option.py::test_ac3_nested_tables_configure_subcommands",
-            "tests/test_prism_config_file_option.py::test_ac4_custom_loader_and_custom_decl",
-            "tests/test_prism_config_file_option.py::test_ac5_error_handling",
-            "tests/test_prism_config_file_option.py::test_ac5b_directory_is_not_accepted_as_config_file",
-            "tests/test_prism_config_file_option.py::test_ac6_absent_option_changes_nothing",
-            "tests/test_prism_config_file_option.py::test_ac7_merges_with_existing_default_map",
-            "tests/test_prism_config_file_option.py::test_ac7b_nested_tables_merge_recursively_with_existing_default_map",
-            "tests/test_prism_config_file_option.py::test_ac8_help_and_exposure",
-            "tests/test_prism_config_file_option.py::test_unknown_keys_are_ignored"
+            "tests/test_prism_command_examples.py::test_default_empty",
+            "tests/test_prism_command_examples.py::test_empty_description_allowed",
+            "tests/test_prism_command_examples.py::test_invalid_entries[bad0]",
+            "tests/test_prism_command_examples.py::test_invalid_entries[bad1]",
+            "tests/test_prism_command_examples.py::test_invalid_entries[bad2]",
+            "tests/test_prism_command_examples.py::test_position_after_commands_for_group",
+            "tests/test_prism_command_examples.py::test_position_between_options_and_epilog",
+            "tests/test_prism_command_examples.py::test_section_lists_entries_in_order",
+            "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples",
+            "tests/test_prism_command_examples.py::test_unchanged_without_entries[extra0]",
+            "tests/test_prism_command_examples.py::test_unchanged_without_entries[extra1]"
           ]
         },
         "pass_to_pass": {
@@ -160,20 +146,20 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\nop",
-      "evidence_dir": "artifacts/evidence/config-file-option/nop"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\nop",
+      "evidence_dir": "artifacts/evidence/command-examples/nop"
     }
   },
   "oracle": {
     "status": "passed",
     "reward": 1.0,
     "expected_reward": 1.0,
-    "command": "C:\\Users\\user\\Downloads\\PRISM\\.venv\\Scripts\\harbor.exe run -p C:\\Users\\user\\Downloads\\PRISM\\artifacts\\tasks\\click-config-file-option -a oracle -k 1 -o C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\oracle --no-delete -y",
+    "command": "<PRISM_ROOT>\\.venv\\Scripts\\harbor.exe run -p <PRISM_ROOT>\\artifacts\\tasks\\click-command-examples -a oracle -k 1 -o <PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\oracle --no-delete -y",
     "detail": {
-      "duration_s": 37.9,
+      "duration_s": 55.1,
       "trial": {
-        "result_path": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\oracle\\2026-12-06__20-04-28\\click-config-file-option__yey5C6H\\result.json",
-        "trial_name": "click-config-file-option__yey5C6H",
+        "result_path": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\oracle\\2026-12-08__15-33-43\\click-command-examples__dSZhdoF\\result.json",
+        "trial_name": "click-command-examples__dSZhdoF",
         "exception": null,
         "rewards": {
           "reward": 1.0
@@ -182,8 +168,8 @@
       "grading": {
         "reward": 1.0,
         "fail_to_pass": {
-          "total": 13,
-          "passed": 13,
+          "total": 11,
+          "passed": 11,
           "failing": []
         },
         "pass_to_pass": {
@@ -192,8 +178,8 @@
           "failing": []
         }
       },
-      "out_dir": "C:\\Users\\user\\Downloads\\PRISM\\artifacts\\harbor-jobs\\config-file-option\\oracle",
-      "evidence_dir": "artifacts/evidence/config-file-option/oracle"
+      "out_dir": "<PRISM_ROOT>\\artifacts\\harbor-jobs\\command-examples\\oracle",
+      "evidence_dir": "artifacts/evidence/command-examples/oracle"
     }
   },
   "regression": {
@@ -204,607 +190,332 @@
   },
   "mutation": {
     "status": "passed",
-    "killed": 26,
-    "total": 30,
-    "score": 0.867,
+    "killed": 15,
+    "total": 15,
+    "score": 1.0,
     "threshold": 0.8,
-    "surviving": [
-      {
-        "id": "M12",
-        "operator": "return_none",
-        "description": "Make a function return None: `return value` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 678,
-        "code": "return value",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.05s"
-      },
-      {
-        "id": "M19",
-        "operator": "return_none",
-        "description": "Make a function return None: `return value` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 705,
-        "code": "return value",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.09s"
-      },
-      {
-        "id": "M24",
-        "operator": "constant",
-        "description": "Change a constant / default: `False` -> `True` (boolean)",
-        "file": "src/click/decorators.py",
-        "line": 710,
-        "code": "kwargs.setdefault(\"type\", types.Path(exists=True, dir_okay=False))",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.04s"
-      },
-      {
-        "id": "M25",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `kwargs.setdefault(\"metavar\", \"FILE\")` -> `pass` (call)",
-        "file": "src/click/decorators.py",
-        "line": 711,
-        "code": "kwargs.setdefault(\"metavar\", \"FILE\")",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.04s"
-      }
-    ],
+    "surviving": [],
     "mutants": [
       {
         "id": "M01",
-        "operator": "return_none",
-        "description": "Make a function return None: `return json.load(f)` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 636,
-        "code": "return json.load(f)  # type: ignore[no-any-return]",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `len(pair) != 2 or pair[0] == \"\"` -> `not (len(pair) != 2 or pair[0] == \"\")` (condition)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed in 0.03s"
+        "summary": "1 failed in 0.07s"
       },
       {
         "id": "M02",
         "operator": "branch_removed",
-        "description": "Disable a conditional branch: `isinstance(value, cabc.Mapping) and isinstance(current, cabc` -> `False` (branch)",
-        "file": "src/click/decorators.py",
-        "line": 645,
-        "code": "if isinstance(value, cabc.Mapping) and isinstance(current, cabc.Mapping):",
+        "description": "Disable a conditional branch: `len(pair) != 2 or pair[0] == \"\"` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac7b_nested_tables_merge_recursively_with_existing_default_map"
+          "tests/test_prism_command_examples.py::test_invalid_entries[bad0]"
         ],
-        "summary": "1 failed, 10 passed in 0.05s"
+        "summary": "1 failed, 2 passed in 0.08s"
       },
       {
         "id": "M03",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `isinstance(value, cabc.Mapping) and isinstance(current, cabc` -> `not (isinstance(value, cabc.Mapping) and isinstance(current,` (condition)",
-        "file": "src/click/decorators.py",
-        "line": 645,
-        "code": "if isinstance(value, cabc.Mapping) and isinstance(current, cabc.Mapping):",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `!=` -> `==` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed in 0.03s"
+        "summary": "1 failed in 0.07s"
       },
       {
         "id": "M04",
-        "operator": "boolop",
-        "description": "Swap and/or: `and` -> `or` (boolean operator)",
-        "file": "src/click/decorators.py",
-        "line": 645,
-        "code": "if isinstance(value, cabc.Mapping) and isinstance(current, cabc.Mapping):",
+        "operator": "constant",
+        "description": "Change a constant / default: `2` -> `3` (number)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac3_nested_tables_configure_subcommands"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed, 3 passed in 0.04s"
+        "summary": "1 failed in 0.08s"
       },
       {
         "id": "M05",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `merged[key] = _merge_defaults(current, value)` -> `pass` (assignment)",
-        "file": "src/click/decorators.py",
-        "line": 646,
-        "code": "merged[key] = _merge_defaults(current, value)",
+        "operator": "boolop",
+        "description": "Swap and/or: `or` -> `and` (boolean operator)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac7b_nested_tables_merge_recursively_with_existing_default_map"
+          "tests/test_prism_command_examples.py::test_invalid_entries[bad0]"
         ],
-        "summary": "1 failed, 10 passed in 0.05s"
+        "summary": "1 failed, 2 passed in 0.10s"
       },
       {
         "id": "M06",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `merged[key] = value` -> `pass` (assignment)",
-        "file": "src/click/decorators.py",
-        "line": 648,
-        "code": "merged[key] = value",
+        "operator": "constant",
+        "description": "Change a constant / default: `0` -> `1` (number)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_invalid_entries[bad2]"
         ],
-        "summary": "1 failed in 0.03s"
+        "summary": "1 failed, 4 passed in 0.04s"
       },
       {
         "id": "M07",
-        "operator": "return_none",
-        "description": "Make a function return None: `return merged` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 649,
-        "code": "return merged",
+        "operator": "compare",
+        "description": "Swap a comparison operator: `==` -> `!=` (comparison)",
+        "file": "src/click/core.py",
+        "line": 1085,
+        "code": "if len(pair) != 2 or pair[0] == \"\":",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed in 0.04s"
+        "summary": "1 failed in 0.08s"
       },
       {
         "id": "M08",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `value is None or ctx.resilient_parsing` -> `False` (branch)",
-        "file": "src/click/decorators.py",
-        "line": 677,
-        "code": "if value is None or ctx.resilient_parsing:",
+        "operator": "raise_removed",
+        "description": "Remove a raise (validation check): `raise ValueError(f\"examples entries must be (term, descripti` -> `pass` (validation)",
+        "file": "src/click/core.py",
+        "line": 1086,
+        "code": "raise ValueError(f\"examples entries must be (term, description), got {entry!r}.\")",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac2_precedence_cli_then_env_then_file_then_default"
+          "tests/test_prism_command_examples.py::test_invalid_entries[bad0]"
         ],
-        "summary": "1 failed, 1 passed in 0.03s"
+        "summary": "1 failed, 2 passed in 0.08s"
       },
       {
         "id": "M09",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `value is None or ctx.resilient_parsing` -> `not (value is None or ctx.resilient_parsing)` (condition)",
-        "file": "src/click/decorators.py",
-        "line": 677,
-        "code": "if value is None or ctx.resilient_parsing:",
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self.examples.append((pair[0], pair[1]))` -> `pass` (call)",
+        "file": "src/click/core.py",
+        "line": 1088,
+        "code": "self.examples.append((pair[0], pair[1]))",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
         "summary": "1 failed in 0.03s"
       },
       {
         "id": "M10",
-        "operator": "compare",
-        "description": "Swap a comparison operator: `is` -> `is not` (comparison)",
-        "file": "src/click/decorators.py",
-        "line": 677,
-        "code": "if value is None or ctx.resilient_parsing:",
+        "operator": "constant",
+        "description": "Change a constant / default: `0` -> `1` (number)",
+        "file": "src/click/core.py",
+        "line": 1088,
+        "code": "self.examples.append((pair[0], pair[1]))",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed in 0.04s"
+        "summary": "1 failed in 0.03s"
       },
       {
         "id": "M11",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/decorators.py",
-        "line": 677,
-        "code": "if value is None or ctx.resilient_parsing:",
+        "operator": "constant",
+        "description": "Change a constant / default: `1` -> `2` (number)",
+        "file": "src/click/core.py",
+        "line": 1088,
+        "code": "self.examples.append((pair[0], pair[1]))",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac2_precedence_cli_then_env_then_file_then_default"
+          "tests/test_prism_command_examples.py::test_stored_as_list_of_tuples"
         ],
-        "summary": "1 failed, 1 passed in 0.04s"
+        "summary": "1 failed in 0.06s"
       },
       {
         "id": "M12",
-        "operator": "return_none",
-        "description": "Make a function return None: `return value` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 678,
-        "code": "return value",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.05s"
+        "operator": "statement_removed",
+        "description": "Remove a state/API interaction statement: `self.format_examples(ctx, formatter)` -> `pass` (call)",
+        "file": "src/click/core.py",
+        "line": 1286,
+        "code": "self.format_examples(ctx, formatter)",
+        "status": "killed",
+        "detected": true,
+        "failing_tests": [
+          "tests/test_prism_command_examples.py::test_section_lists_entries_in_order"
+        ],
+        "summary": "1 failed, 6 passed in 0.04s"
       },
       {
         "id": "M13",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/decorators.py",
-        "line": 681,
-        "code": "read = loader or _load_json_config",
+        "operator": "negate_condition",
+        "description": "Negate a condition: `self.examples` -> `not (self.examples)` (condition)",
+        "file": "src/click/core.py",
+        "line": 1668,
+        "code": "if self.examples:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
+          "tests/test_prism_command_examples.py::test_section_lists_entries_in_order"
         ],
-        "summary": "1 failed in 0.05s"
+        "summary": "1 failed, 6 passed in 0.03s"
       },
       {
         "id": "M14",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise BadParameter(\n                _(\"Could not load config` -> `pass` (validation)",
-        "file": "src/click/decorators.py",
-        "line": 686,
-        "code": "raise BadParameter(",
+        "operator": "branch_removed",
+        "description": "Disable a conditional branch: `self.examples` -> `False` (branch)",
+        "file": "src/click/core.py",
+        "line": 1668,
+        "code": "if self.examples:",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac5_error_handling"
+          "tests/test_prism_command_examples.py::test_section_lists_entries_in_order"
         ],
-        "summary": "1 failed, 5 passed in 0.06s"
+        "summary": "1 failed, 6 passed in 0.04s"
       },
       {
         "id": "M15",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `not isinstance(data, cabc.Mapping)` -> `False` (branch)",
-        "file": "src/click/decorators.py",
-        "line": 694,
-        "code": "if not isinstance(data, cabc.Mapping):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac5_error_handling"
-        ],
-        "summary": "1 failed, 5 passed in 0.06s"
-      },
-      {
-        "id": "M16",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `not isinstance(data, cabc.Mapping)` -> `not (not isinstance(data, cabc.Mapping))` (condition)",
-        "file": "src/click/decorators.py",
-        "line": 694,
-        "code": "if not isinstance(data, cabc.Mapping):",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.05s"
-      },
-      {
-        "id": "M17",
-        "operator": "raise_removed",
-        "description": "Remove a raise (validation check): `raise BadParameter(\n                _(\n                    \"` -> `pass` (validation)",
-        "file": "src/click/decorators.py",
-        "line": 695,
-        "code": "raise BadParameter(",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac5_error_handling"
-        ],
-        "summary": "1 failed, 5 passed in 0.06s"
-      },
-      {
-        "id": "M18",
-        "operator": "boolop",
-        "description": "Swap and/or: `or` -> `and` (boolean operator)",
-        "file": "src/click/decorators.py",
-        "line": 704,
-        "code": "ctx.default_map = _merge_defaults(ctx.default_map or {}, data)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.05s"
-      },
-      {
-        "id": "M19",
-        "operator": "return_none",
-        "description": "Make a function return None: `return value` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 705,
-        "code": "return value",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.09s"
-      },
-      {
-        "id": "M20",
-        "operator": "branch_removed",
-        "description": "Disable a conditional branch: `not param_decls` -> `False` (branch)",
-        "file": "src/click/decorators.py",
-        "line": 707,
-        "code": "if not param_decls:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.07s"
-      },
-      {
-        "id": "M21",
-        "operator": "negate_condition",
-        "description": "Negate a condition: `not param_decls` -> `not (not param_decls)` (condition)",
-        "file": "src/click/decorators.py",
-        "line": 707,
-        "code": "if not param_decls:",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.04s"
-      },
-      {
-        "id": "M22",
         "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `kwargs.setdefault(\"type\", types.Path(exists=True, dir_okay=F` -> `pass` (call)",
-        "file": "src/click/decorators.py",
-        "line": 710,
-        "code": "kwargs.setdefault(\"type\", types.Path(exists=True, dir_okay=False))",
+        "description": "Remove a state/API interaction statement: `formatter.write_dl(self.examples)` -> `pass` (call)",
+        "file": "src/click/core.py",
+        "line": 1670,
+        "code": "formatter.write_dl(self.examples)",
         "status": "killed",
         "detected": true,
         "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac5_error_handling"
+          "tests/test_prism_command_examples.py::test_section_lists_entries_in_order"
         ],
-        "summary": "1 failed, 5 passed in 0.04s"
-      },
-      {
-        "id": "M23",
-        "operator": "constant",
-        "description": "Change a constant / default: `True` -> `False` (boolean)",
-        "file": "src/click/decorators.py",
-        "line": 710,
-        "code": "kwargs.setdefault(\"type\", types.Path(exists=True, dir_okay=False))",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac5_error_handling"
-        ],
-        "summary": "1 failed, 5 passed in 0.05s"
-      },
-      {
-        "id": "M24",
-        "operator": "constant",
-        "description": "Change a constant / default: `False` -> `True` (boolean)",
-        "file": "src/click/decorators.py",
-        "line": 710,
-        "code": "kwargs.setdefault(\"type\", types.Path(exists=True, dir_okay=False))",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.04s"
-      },
-      {
-        "id": "M25",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `kwargs.setdefault(\"metavar\", \"FILE\")` -> `pass` (call)",
-        "file": "src/click/decorators.py",
-        "line": 711,
-        "code": "kwargs.setdefault(\"metavar\", \"FILE\")",
-        "status": "survived",
-        "detected": false,
-        "failing_tests": [],
-        "summary": "13 passed in 0.04s"
-      },
-      {
-        "id": "M26",
-        "operator": "constant",
-        "description": "Change a constant / default: `False` -> `True` (boolean)",
-        "file": "src/click/decorators.py",
-        "line": 712,
-        "code": "kwargs.setdefault(\"expose_value\", False)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.04s"
-      },
-      {
-        "id": "M27",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `kwargs.setdefault(\"is_eager\", True)` -> `pass` (call)",
-        "file": "src/click/decorators.py",
-        "line": 713,
-        "code": "kwargs.setdefault(\"is_eager\", True)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac2c_config_is_loaded_before_other_options_are_processed"
-        ],
-        "summary": "1 failed, 12 passed in 0.06s"
-      },
-      {
-        "id": "M28",
-        "operator": "constant",
-        "description": "Change a constant / default: `True` -> `False` (boolean)",
-        "file": "src/click/decorators.py",
-        "line": 713,
-        "code": "kwargs.setdefault(\"is_eager\", True)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac2c_config_is_loaded_before_other_options_are_processed"
-        ],
-        "summary": "1 failed, 12 passed in 0.05s"
-      },
-      {
-        "id": "M29",
-        "operator": "statement_removed",
-        "description": "Remove a state/API interaction statement: `kwargs.setdefault(\"help\", _(\"Read default option values from` -> `pass` (call)",
-        "file": "src/click/decorators.py",
-        "line": 714,
-        "code": "kwargs.setdefault(\"help\", _(\"Read default option values from this file.\"))",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac8_help_and_exposure"
-        ],
-        "summary": "1 failed, 8 passed in 0.05s"
-      },
-      {
-        "id": "M30",
-        "operator": "return_none",
-        "description": "Make a function return None: `return option(*param_decls, **kwargs)` -> `return None` (return value)",
-        "file": "src/click/decorators.py",
-        "line": 717,
-        "code": "return option(*param_decls, **kwargs)",
-        "status": "killed",
-        "detected": true,
-        "failing_tests": [
-          "tests/test_prism_config_file_option.py::test_ac1_values_become_defaults"
-        ],
-        "summary": "1 failed in 0.04s"
+        "summary": "1 failed, 6 passed in 0.04s"
       }
     ]
   },
   "diversity": {
     "status": "passed",
     "evidence": [
-      "vs group-aliases: distinct (symbols 0.00, api 0.00, text 0.17, same category: False)",
-      "vs option-help-groups: distinct (symbols 0.00, api 0.09, text 0.13, same category: False)",
-      "vs option-conflicts-with: distinct (symbols 0.00, api 0.09, text 0.21, same category: False)",
-      "vs choice-enum-class: distinct (symbols 0.00, api 0.00, text 0.10, same category: False)",
-      "vs duration-param-type: distinct (symbols 0.00, api 0.09, text 0.12, same category: False)"
+      "vs confirm-attempts: distinct (symbols 0.00, api 0.00, text 0.10, same category: False)",
+      "vs path-constraints: distinct (symbols 0.00, api 0.00, text 0.16, same category: False)",
+      "vs group-command-order: distinct (symbols 0.00, api 0.25, text 0.27, same category: False)",
+      "vs option-at-most: distinct (symbols 0.00, api 0.00, text 0.12, same category: False)"
     ],
     "comparisons": [
       {
-        "a": "group-aliases",
-        "b": "config-file-option",
+        "a": "confirm-attempts",
+        "b": "command-examples",
         "verdict": "distinct",
         "reasons": [],
         "same_category": false,
         "symbol_jaccard": 0.0,
         "api_jaccard": 0.0,
-        "scenario_jaccard": 0.133,
-        "interaction_jaccard": 0.133,
-        "file_jaccard": 0.0,
-        "text_similarity": 0.169
-      },
-      {
-        "a": "option-help-groups",
-        "b": "config-file-option",
-        "verdict": "distinct",
-        "reasons": [],
-        "same_category": false,
-        "symbol_jaccard": 0.0,
-        "api_jaccard": 0.091,
-        "scenario_jaccard": 0.04,
-        "interaction_jaccard": 0.154,
-        "file_jaccard": 0.0,
-        "text_similarity": 0.133
-      },
-      {
-        "a": "option-conflicts-with",
-        "b": "config-file-option",
-        "verdict": "distinct",
-        "reasons": [],
-        "same_category": false,
-        "symbol_jaccard": 0.0,
-        "api_jaccard": 0.091,
-        "scenario_jaccard": 0.069,
-        "interaction_jaccard": 0.154,
-        "file_jaccard": 0.0,
-        "text_similarity": 0.207
-      },
-      {
-        "a": "choice-enum-class",
-        "b": "config-file-option",
-        "verdict": "distinct",
-        "reasons": [],
-        "same_category": false,
-        "symbol_jaccard": 0.0,
-        "api_jaccard": 0.0,
-        "scenario_jaccard": 0.0,
+        "scenario_jaccard": 0.091,
         "interaction_jaccard": 0.0,
         "file_jaccard": 0.0,
-        "text_similarity": 0.104
+        "text_similarity": 0.102
       },
       {
-        "a": "duration-param-type",
-        "b": "config-file-option",
+        "a": "path-constraints",
+        "b": "command-examples",
         "verdict": "distinct",
         "reasons": [],
         "same_category": false,
         "symbol_jaccard": 0.0,
-        "api_jaccard": 0.091,
-        "scenario_jaccard": 0.031,
-        "interaction_jaccard": 0.133,
-        "file_jaccard": 0.333,
-        "text_similarity": 0.117
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.182,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 0.0,
+        "text_similarity": 0.159
+      },
+      {
+        "a": "group-command-order",
+        "b": "command-examples",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.25,
+        "scenario_jaccard": 0.375,
+        "interaction_jaccard": 0.125,
+        "file_jaccard": 1.0,
+        "text_similarity": 0.27
+      },
+      {
+        "a": "option-at-most",
+        "b": "command-examples",
+        "verdict": "distinct",
+        "reasons": [],
+        "same_category": false,
+        "symbol_jaccard": 0.0,
+        "api_jaccard": 0.0,
+        "scenario_jaccard": 0.091,
+        "interaction_jaccard": 0.0,
+        "file_jaccard": 1.0,
+        "text_similarity": 0.12
       }
     ]
   },
   "feature_tests": {
-    "fail_to_pass": 13,
+    "fail_to_pass": 11,
     "pass_to_pass": 2434,
     "criteria_coverage": {
       "AC-1": [
-        "test_ac1_values_become_defaults"
+        "test_stored_as_list_of_tuples",
+        "test_default_empty"
       ],
       "AC-2": [
-        "test_ac2_precedence_cli_then_env_then_file_then_default",
-        "test_ac2b_option_position_does_not_matter",
-        "test_ac2c_config_is_loaded_before_other_options_are_processed"
+        "test_invalid_entries",
+        "test_empty_description_allowed"
       ],
       "AC-3": [
-        "test_ac3_nested_tables_configure_subcommands"
+        "test_section_lists_entries_in_order"
       ],
       "AC-4": [
-        "test_ac4_custom_loader_and_custom_decl"
+        "test_position_between_options_and_epilog",
+        "test_position_after_commands_for_group"
       ],
       "AC-5": [
-        "test_ac5_error_handling",
-        "test_ac5b_directory_is_not_accepted_as_config_file"
-      ],
-      "AC-6": [
-        "test_ac6_absent_option_changes_nothing"
-      ],
-      "AC-7": [
-        "test_ac7_merges_with_existing_default_map",
-        "test_ac7b_nested_tables_merge_recursively_with_existing_default_map"
-      ],
-      "AC-8": [
-        "test_ac8_help_and_exposure"
+        "test_unchanged_without_entries"
       ]
     }
   },
   "artifacts": {
-    "task_dir": "artifacts/tasks/click-config-file-option",
+    "task_dir": "artifacts/tasks/click-command-examples",
     "package_file_digests": {
       "environment/Dockerfile": "123ac2d1327278beccc3512152eb6bc22624a1cd076c7248aa9b37a511ad66a2",
-      "instruction.md": "cef886c85c9330109d9d4a1336fa080cf0598e3476c91c7f88e95f96feefb7f4",
-      "solution/solve.sh": "40619d384a09b5716015bb5a2616359eb8f99121299b19e4774857150c0cb51e",
-      "task.toml": "a21eb191cdac1fb5450ce50c7cebaa9d25e95dee16fed9921c921fb215adaf6a",
-      "tests/fail_to_pass.json": "c82c82862baa7adb2ada3a8118a7a1667ea67045f4d9eb6a521604acdef85259",
+      "instruction.md": "f1645893658645fb20ffa0b7d7cd26ab3a0259af2034ffde51683e865934523f",
+      "solution/solve.sh": "01a227e604f90f29d40eb1775fa00ee834e9c88438289c7423f9264d7a0ec5ef",
+      "task.toml": "280f8d6791bc8788a6c022ea99acdc78e34ffb0a9033cf421f897f5bd789e227",
+      "tests/fail_to_pass.json": "6c2826aae704328839090bccc55704eaa1eab5180ce104ce88416f8cefdfe332",
       "tests/pass_to_pass.json": "24c6780c755a9c097d8fe4ccf825e965e50349fc0a06c0f0cddb44103d89fc88",
-      "tests/test.sh": "27c2040b5399b77e28713a6a419d8e44945241029389bd3d6c441f2389f28ea4",
-      "tests/test_prism_config_file_option.py": "1bd79211572b3d50965c5816c32118f35ae0d131247820ac056e67ce76e8a15d"
+      "tests/test.sh": "1d081b2943373d8fe7cf369bb72dd3087d272081d6f649be91959fe5a92f21ae",
+      "tests/test_prism_command_examples.py": "0409733b99ae5cd0964613a1de371ef4cf86f929dcd0d3b34e4c31907f448155"
     }
   },
   "integrity": {
-    "patch_sha256": "38644f79f705e7dcc4aec26bd1e9ef5326a3c4ed87a389b9d36adca67dc13bbd",
+    "patch_sha256": "6ee871d836cb8626c7b70fc6b2dbbcdaebaf83fcdc4c2ef08251dbe537303e3a",
     "note": "Digests bind this certificate to the exact package files that were validated."
   },
   "overall_status": "certified",
   "failure_reasons": [],
   "integrity_digest": {
     "algorithm": "sha256-canonical-json",
-    "value": "57e61a22b9bba91c2cd47b504ae8ad393588f672feee1a25f6f18cd7a021c871"
+    "value": "58d5ff5f00f010488de2dfec281448c33293a3b1567db885fc53b49c2342566f"
   }
 }

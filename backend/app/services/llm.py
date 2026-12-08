@@ -25,8 +25,8 @@ def status() -> dict:
     cfg["message"] = ("LLM provider configured; model proposals are enabled (validated by deterministic gates)."
                       if cfg["configured"] else
                       "No LLM configured (set LLM_PROVIDER, LLM_MODEL, LLM_API_KEY). Repository analysis and "
-                      "the deterministic validation pipeline still run; candidate bundles come from the "
-                      "authored library only.")
+                      "the deterministic validation pipeline still run; candidates are synthesized by "
+                      "operator templates.")
     return cfg
 
 

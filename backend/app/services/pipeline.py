@@ -8,6 +8,7 @@ documents the UI renders directly.
 from __future__ import annotations
 
 import json
+import random
 import shutil
 import threading
 import time
@@ -19,7 +20,7 @@ from ..core import database as dbm
 from ..core.config import get_repository, settings
 from ..core.logging import get_logger
 from . import (diversity_engine, execution_engine as ee, feature_generator, git_service as gs, harbor_exporter,
-               implementation_generator, llm, mutation_engine, novelty_checker, proof_engine, repository_analyzer,
+               implementation_generator, llm, mutation_engine, novelty_checker, proof_engine, repository_analyzer, synthesizer,
                behavioural_miner, test_generator)
 
 log = get_logger("prism.pipeline")
@@ -92,6 +93,7 @@ class PipelineRun:
         self.baseline: dict = {}
         self.harbor_ver: str | None = None
         self.next_task_no = 1
+        self.seed: int | None = None
         self.queue: list[str] = []
 
     # ------------------------------------------------------------- plumbing ---
@@ -252,11 +254,10 @@ class PipelineRun:
                 "kinds": self.contracts["extension_point_kinds"]}
 
     def s6_generate(self) -> dict:
-        lib = feature_generator.load_library(settings.candidates_dir)
+        lib = self.collect_candidates()
         llm_props = feature_generator.propose_with_llm(self.analysis, self.contracts, log=self.emit)
         if not llm.configured():
-            self.emit("info", "No LLM configured: candidates come from the authored bundle library only "
-                              "(labelled 'authored by coding agent', never 'LLM-generated').")
+            self.emit("info", "No LLM configured: no model is called in this run.")
         for c in [*lib, *llm_props]:
             c.setdefault("status", "candidate")
             self.cands[c["slug"]] = c
@@ -275,9 +276,36 @@ class PipelineRun:
                     [f["path"] for f in g["files"] if not f["exists_at_baseline"]] + [x["id"] for x in g["symbols"] if not x["found"]])])
             else:
                 self.save(s)
-        return {"proposed": len(self.order), "library": len(lib), "llm": len(llm_props),
+        kinds = [c["source"]["kind"] for c in lib]
+        return {"proposed": len(self.order), "synthesized": kinds.count("synth"),
+                "negative_controls": kinds.count("control"), "library": kinds.count("library"),
+                "seed": self.seed, "llm": len(llm_props),
                 "rejected_here": sum(1 for s in self.order if self.cands[s]["status"] == "rejected"),
                 "llm_configured": llm.configured()}
+
+    def collect_candidates(self) -> list[dict]:
+        source = settings.candidate_source
+        if source not in ("synth", "library", "both"):
+            raise StageFailure(f"PRISM_SOURCE must be synth, library or both, not {source!r}")
+        if source == "library":
+            return feature_generator.load_library(settings.candidates_dir)
+        fixed = bool(settings.seed)
+        self.seed = int(settings.seed) if fixed else random.randrange(1, 10**6)
+        used = set() if fixed else synthesizer.load_ledger(settings.ledger_path)
+        out = settings.data_dir / "synth" / self.run_id
+        self.emit("info", f"Synthesizing candidates with seed {self.seed} "
+                          f"({len(used)} previously certified variant(s) skipped)")
+        synthesizer.synthesize(self.repo_path, self.sha, out, self.seed, used, log=self.emit)
+        cands = feature_generator.load_library(
+            out, {"kind": "synth", "label": "synthesized at run time by a PRISM operator (no LLM)"})
+        stored = feature_generator.load_library(settings.candidates_dir)
+        if source == "both":
+            return cands + stored
+        controls = [c for c in stored if c["slug"] in synthesizer.NEGATIVE_CONTROLS]
+        for c in controls:
+            c["source"] = {**c["source"], "kind": "control",
+                           "label": "stored negative control: the gates are expected to reject it"}
+        return cands + controls
 
     def s7_novelty(self) -> dict:
         elig = [s for s in self.live()]
@@ -523,6 +551,8 @@ class PipelineRun:
             dbm.put_doc(self.run_id, "certificate", c["task_id"], cert)
             self.save(s)
             (certified if cert["overall_status"] == "certified" else other).append(c["task_id"])
+            if cert["overall_status"] == "certified" and c.get("synthesis"):
+                synthesizer.record(settings.ledger_path, c["synthesis"])
             self.emit("info", f"{c['task_id']} ({s}): overall_status={cert['overall_status']}")
         if len(certified) < settings.required_tasks:
             self.emit("warning", f"Only {len(certified)} of {settings.required_tasks} required tasks were certified")

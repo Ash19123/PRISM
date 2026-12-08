@@ -26,7 +26,7 @@ BUGFIX_WORDS = re.compile(r"\b(bug|crash(?:es)?|regression|defect|typo|incorrect
 ALLOWED_TYPES = {"feature", "behaviour_change"}
 
 
-def load_library(candidates_dir: Path) -> list[dict]:
+def load_library(candidates_dir: Path, source: dict | None = None) -> list[dict]:
     cands = []
     for d in sorted(candidates_dir.iterdir()):
         spec = d / "candidate.json"
@@ -35,8 +35,9 @@ def load_library(candidates_dir: Path) -> list[dict]:
         c = json.loads(spec.read_text(encoding="utf-8"))
         patch = d / "reference.patch"
         tests = sorted(d.glob("test_prism_*.py"))
-        c["source"] = {"kind": "library", "label": "authored by coding agent (Claude Code), not runtime LLM",
-                       "path": str(d.relative_to(candidates_dir.parents[2])).replace("\\", "/")}
+        c["source"] = {**(source or {"kind": "library",
+                                     "label": "stored bundle authored by coding agent (Claude Code)"}),
+                       "path": f"{candidates_dir.name}/{d.name}"}
         c["bundle"] = {"has_patch": patch.exists(), "has_tests": bool(tests),
                        "patch_path": str(patch) if patch.exists() else None,
                        "test_paths": [str(t) for t in tests]}
@@ -69,6 +70,14 @@ def propose_with_llm(analysis: dict, contracts: dict, n: int = 4, log=None) -> l
         it["change_type"] = it.get("change_type", "feature")
         it["acceptance_criteria"] = [{"id": f"AC-{i+1}", "text": t} for i, t in enumerate(it.get("acceptance_criteria", []))]
         it["priority"] = 500
+        # Fill every field later gates read; files are derived from the symbols the model named.
+        it.setdefault("affected_symbols", [])
+        it["affected_files"] = sorted({s["path"] for sid in it["affected_symbols"]
+                                       if (s := find_symbol(analysis, sid))})
+        for key in ("proposed_api", "concept_terms", "keywords", "edge_cases", "api_surface",
+                    "interactions", "test_scenarios", "expected_behaviour"):
+            it.setdefault(key, [])
+        it.setdefault("category", "uncategorised")
         it["source"] = {"kind": "llm", "label": f"proposed by {llm.status()['model']} (runtime LLM)"}
         it["bundle"] = {"has_patch": False, "has_tests": False, "patch_path": None, "test_paths": []}
         it.setdefault("authored_by", {"kind": "llm", "model": llm.status()["model"]})
